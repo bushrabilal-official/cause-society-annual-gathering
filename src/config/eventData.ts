@@ -271,8 +271,8 @@ export const WHY_ATTEND_CONTENT = {
       description:
         'Step into an evening thoughtfully set apart from the everyday academic grind — dressed up, welcoming, and built for celebration.',
       tag: 'Beyond Routine',
-      imageSrc: EVENT_DATA.media.heroBackdropPlaceholder,
-      imageAlt: 'Illuminated AVIOR Marquee exterior at twilight',
+      imageSrc: EVENT_DATA.media.aviorEntranceReal,
+      imageAlt: 'Illuminated AVIOR Marquee classical entryway facade',
     },
     {
       id: 'celebrate-together',
