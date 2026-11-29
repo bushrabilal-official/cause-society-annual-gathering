@@ -4,18 +4,13 @@ import { Minus, Plus } from 'lucide-react';
 import { EVENT_DATA, FAQ_CONTENT } from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
 import { SectionShell } from '../components/layout/SectionShell';
-import { MagneticButton } from '../components/ui/MagneticButton';
-
-interface FaqSectionProps {
-  onRegisterClick: () => void;
-}
 
 /**
  * Phase 8 — Frequently Asked Questions ("GOOD TO KNOW")
  * Two-column editorial split on Old Parchment (`.bg-parchment`)
  * pairing a sticky context panel with an accessible animated accordion.
  */
-export function FaqSection({ onRegisterClick }: FaqSectionProps) {
+export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_CONTENT.items[0].id);
   const prefersReducedMotion = useReducedMotion();
 
@@ -60,26 +55,38 @@ export function FaqSection({ onRegisterClick }: FaqSectionProps) {
             {FAQ_CONTENT.subline}
           </p>
 
-          <div className="bg-parchment-card mt-7 rounded-2xl border border-[#9a742b]/40 p-5">
+          <div className="bg-parchment-card mt-7 rounded-2xl border border-[#9a742b]/40 p-5 sm:p-6">
             <p className="text-[10px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
               Confirmed Snapshot
             </p>
-            <p className="font-serif-display mt-1.5 text-lg font-semibold text-[#1c140d]">
+            <p className="font-serif-display mt-1.5 text-xl font-semibold text-[#1c140d]">
               {EVENT_DATA.schedule.dateDisplay}
             </p>
-            <p className="text-xs text-[#4a3824]">
+            <p className="mt-1 text-xs leading-relaxed text-[#4a3824]">
               {EVENT_DATA.schedule.timeDisplay} • {EVENT_DATA.venue.name},{' '}
               {EVENT_DATA.venue.city}
             </p>
-
-            <div className="mt-4">
-              <MagneticButton
-                variant="royal-plum"
-                size="md"
-                onClick={onRegisterClick}
-              >
-                {EVENT_DATA.registration.primaryCtaLabel}
-              </MagneticButton>
+            <div className="mt-4 border-t border-[#4a3219]/15 pt-3.5 text-xs text-[#4a3824] space-y-1">
+              <p>
+                Coordinator:{' '}
+                <strong className="text-[#1c140d]">{EVENT_DATA.contact.name}</strong>{' '}
+                —{' '}
+                <a
+                  href={EVENT_DATA.contact.phoneHref}
+                  className="font-semibold text-[#5a1752] underline underline-offset-2"
+                >
+                  {EVENT_DATA.contact.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                Email:{' '}
+                <a
+                  href={EVENT_DATA.contact.emailHref}
+                  className="font-semibold text-[#5a1752] underline underline-offset-2"
+                >
+                  {EVENT_DATA.contact.email}
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -165,18 +172,8 @@ export function FaqSection({ onRegisterClick }: FaqSectionProps) {
                         <p className="text-sm sm:text-[15px] leading-[1.72] text-[#3a2c1e]">
                           {item.answer}
                         </p>
-                        {(item.registrationUrl || item.contactPhone || item.contactEmail) && (
+                        {(item.contactPhone || item.contactEmail) && (
                           <div className="mt-3 flex flex-wrap gap-2">
-                            {item.registrationUrl && (
-                              <a
-                                href={item.registrationUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-full border border-[#5a1752] bg-[#5a1752] px-4 py-1.5 text-xs font-semibold text-[#f8f4ec] transition-colors hover:bg-[#171226] hover:text-[#f7d97e]"
-                              >
-                                Open Registration Form (tally.so)
-                              </a>
-                            )}
                             {item.contactHref && item.contactPhone && (
                               <a
                                 href={item.contactHref}

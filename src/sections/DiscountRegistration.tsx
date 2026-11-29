@@ -5,7 +5,6 @@ import {
   Check,
   Clock,
   Copy,
-  Info,
   Landmark,
   MapPin,
   Tag,
@@ -18,22 +17,15 @@ import {
 } from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
 import { SectionShell } from '../components/layout/SectionShell';
-import { MagneticButton } from '../components/ui/MagneticButton';
 import { EventTicket } from '../components/registration/EventTicket';
-
-interface DiscountRegistrationProps {
-  onRegisterClick: () => void;
-}
 
 /**
  * Phase 4 — Discount & Registration Experience ("YOUR PLACE IS WAITING")
- * Placed cleanly after FAQ at the end of the page flow so the Navbar scrolls
- * sequentially from Home -> About -> Highlights -> Venue -> Memories -> Videos -> Register.
  * Styled on Dark Royal Indigo (`#0b071a`) contrasting against Old Parchment FAQ above.
+ * Presents pass categories, registration logistics, and official payment methods
+ * cleanly ahead of the single closing registration CTA.
  */
-export function DiscountRegistration({
-  onRegisterClick,
-}: DiscountRegistrationProps) {
+export function DiscountRegistration() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const { pricing, instructions, instructionsTitle } = REGISTRATION_EXPERIENCE;
@@ -271,27 +263,8 @@ export function DiscountRegistration({
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  <MagneticButton
-                    variant="royal-plum"
-                    size="lg"
-                    fullWidth
-                    onClick={onRegisterClick}
-                  >
-                    {EVENT_DATA.registration.primaryCtaLabel}
-                  </MagneticButton>
-
-                  <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-[#5e4830]">
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8a6421]" />
-                    <span>
-                      {EVENT_DATA.registration.isFormLive &&
-                      EVENT_DATA.registration.googleFormUrl
-                        ? REGISTRATION_EXPERIENCE.ctaNoteLive
-                        : REGISTRATION_EXPERIENCE.ctaNotePending}
-                    </span>
-                  </p>
-
-                  <p className="mt-3 border-t border-[#4a3219]/15 pt-3 text-xs text-[#3a2c1e]">
+                <div className="border-t border-[#4a3219]/15 pt-4">
+                  <p className="text-xs leading-relaxed text-[#3a2c1e]">
                     For queries, contact{' '}
                     <strong className="font-semibold text-[#1c140d]">
                       {EVENT_DATA.contact.name}
@@ -388,18 +361,9 @@ export function DiscountRegistration({
             })}
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#e6b84c]/20 bg-[#070412]/55 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-start sm:items-center gap-2 text-xs text-[#dbd3e8]">
-              <Upload className="mt-0.5 sm:mt-0 h-3.5 w-3.5 shrink-0 text-[#f7d97e]" />
-              <span>{EVENT_DATA.payment.screenshotRequirement}</span>
-            </p>
-            <button
-              type="button"
-              onClick={onRegisterClick}
-              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#f7d97e]/55 bg-[#4a154b] px-4 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-[#f8f4ec] uppercase transition-colors hover:bg-[#5d1a5e] cursor-pointer"
-            >
-              Upload Screenshot on Tally →
-            </button>
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#e6b84c]/20 bg-[#070412]/55 px-4 py-3 text-xs text-[#dbd3e8]">
+            <Upload className="h-3.5 w-3.5 shrink-0 text-[#f7d97e]" />
+            <span>{EVENT_DATA.payment.screenshotRequirement}</span>
           </div>
         </motion.div>
       </div>

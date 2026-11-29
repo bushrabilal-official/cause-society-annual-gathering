@@ -19,21 +19,18 @@ import {
 import { EDITORIAL_EASE, SILK_EASE } from '../../motion/variants';
 import { useSmoothScroll } from '../../motion/SmoothScrollProvider';
 import { CauseLogo } from '../ui/CauseLogo';
-import { MagneticButton } from '../ui/MagneticButton';
 import { MughalArchFrame } from '../ui/MughalArchFrame';
 
 interface AlumniPageProps {
   onClose: () => void;
-  onRegisterClick: () => void;
 }
 
 /**
  * Dedicated Alumni Welcome Page:
  * Styled in the Royal Indigo + Old Parchment + Antique Gold theme with Mughal arch motifs,
- * heartfelt homecoming message, PKR 3,500 Alumni Privilege Ticket, copyable payment accounts,
- * and direct Tally registration link (https://tally.so/r/2jalWj).
+ * heartfelt homecoming message, PKR 3,500 Alumni Privilege Ticket, and copyable payment accounts.
  */
-export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
+export function AlumniPage({ onClose }: AlumniPageProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const { lenis } = useSmoothScroll();
@@ -84,20 +81,12 @@ export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
             <span>Back to Gathering</span>
           </button>
 
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5">
             <CauseLogo variant="mark" className="h-6 w-6" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#dbd3e8] uppercase">
               CUST Alumni Edition • {EVENT_DATA.editionLabel}
             </span>
           </div>
-
-          <MagneticButton
-            variant="royal-plum"
-            size="md"
-            onClick={onRegisterClick}
-          >
-            {ALUMNI_PAGE_CONTENT.ctaLabel}
-          </MagneticButton>
         </div>
       </header>
 
@@ -305,7 +294,7 @@ export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e6b84c]/20 pt-6">
+            <div className="mt-8 border-t border-[#e6b84c]/20 pt-6 text-center sm:text-left">
               <p className="text-xs text-[#c7bfd4]">
                 Need help? Contact{' '}
                 <strong className="text-[#f8f4ec]">{EVENT_DATA.contact.name}</strong> (
@@ -323,14 +312,6 @@ export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
                   {EVENT_DATA.contact.email}
                 </a>
               </p>
-
-              <MagneticButton
-                variant="ivory"
-                size="lg"
-                onClick={onRegisterClick}
-              >
-                {ALUMNI_PAGE_CONTENT.ctaLabel}
-              </MagneticButton>
             </div>
           </div>
         </div>

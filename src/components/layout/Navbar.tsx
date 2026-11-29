@@ -5,20 +5,18 @@ import { EVENT_DATA, NAV_ITEMS, type NavItem } from '../../config/eventData';
 import { EDITORIAL_EASE } from '../../motion/variants';
 import { useSmoothScroll } from '../../motion/SmoothScrollProvider';
 import { CauseLogo } from '../ui/CauseLogo';
-import { MagneticButton } from '../ui/MagneticButton';
 import { MobileNavigation } from './MobileNavigation';
 
 interface NavbarProps {
   onOpenPosterModal: () => void;
-  onRegisterClick: () => void;
 }
 
 /**
  * Integrated luxury editorial navbar:
  * Transparent over the Hero initially -> smooth obsidian-indigo backdrop on scroll,
- * Framer Motion active underline indicator, hover micro-interactions, and Register Now CTA.
+ * Framer Motion active underline indicator, hover micro-interactions, and smooth section links.
  */
-export function Navbar({ onOpenPosterModal, onRegisterClick }: NavbarProps) {
+export function Navbar({ onOpenPosterModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -60,8 +58,8 @@ export function Navbar({ onOpenPosterModal, onRegisterClick }: NavbarProps) {
           } else if (id === 'leadership') {
             current = 'venue';
           } else if (id === 'timeline' || id === 'faq') {
-            current = 'videos';
-          } else if (id === 'final-cta') {
+            current = 'memories';
+          } else if (id === 'register' || id === 'final-cta') {
             current = 'register';
           } else {
             current = id;
@@ -170,25 +168,15 @@ export function Navbar({ onOpenPosterModal, onRegisterClick }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Poster Preview + Register Now CTA + Mobile Menu Toggle */}
+          {/* Right: Poster Preview + Mobile Menu Toggle */}
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenPosterModal}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e6b84c]/38 bg-[#130c2b]/75 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] text-[#f7d97e] uppercase transition-all duration-300 hover:border-[#f7d97e] hover:bg-[#1f1340] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e6b84c]/45 bg-[#130c2b]/80 px-4 py-2 text-[11px] font-medium tracking-[0.1em] text-[#f7d97e] uppercase transition-all duration-300 hover:border-[#f7d97e] hover:bg-[#1f1340] cursor-pointer"
             >
               Poster
             </button>
-
-            <div className="hidden md:block">
-              <MagneticButton
-                variant="royal-plum"
-                size="md"
-                onClick={onRegisterClick}
-              >
-                {EVENT_DATA.registration.primaryCtaLabel}
-              </MagneticButton>
-            </div>
 
             <button
               type="button"
@@ -208,7 +196,6 @@ export function Navbar({ onOpenPosterModal, onRegisterClick }: NavbarProps) {
         activeId={activeId}
         onClose={() => setMobileOpen(false)}
         onNavigate={handleNavigate}
-        onRegisterClick={onRegisterClick}
         onOpenPosterModal={onOpenPosterModal}
       />
     </>

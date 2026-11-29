@@ -77,10 +77,7 @@ export function App() {
 
           <ScrollProgressBar />
 
-          <Navbar
-            onOpenPosterModal={() => setPosterModalOpen(true)}
-            onRegisterClick={handleRegisterClick}
-          />
+          <Navbar onOpenPosterModal={() => setPosterModalOpen(true)} />
 
           <main>
             {/* 1. Hero (Dark) */}
@@ -107,7 +104,7 @@ export function App() {
             <ActivitiesAndSurprises />
 
             {/* 7. AVIOR Marquee Venue (Dark) */}
-            <AviorVenue onRegisterClick={handleRegisterClick} />
+            <AviorVenue />
 
             {/* 8. Leadership Messages — HOD, Patron, President (Old Parchment) */}
             <LeadershipMessages />
@@ -119,17 +116,17 @@ export function App() {
             <EventTimeline />
 
             {/* 11. Frequently Asked Questions (Old Parchment) */}
-            <FaqSection onRegisterClick={handleRegisterClick} />
+            <FaqSection />
 
-            {/* 12. Discount & Registration Experience at End of Flow (Dark) */}
-            <DiscountRegistration onRegisterClick={handleRegisterClick} />
+            {/* 12. Discount, Pass Tiers & Payment Accounts (Dark) */}
+            <DiscountRegistration />
 
-            {/* 13. Final Registration CTA */}
+            {/* 13. Final Registration CTA (Single Closing Registration Placement) */}
             <FinalCTA onRegisterClick={handleRegisterClick} />
           </main>
 
           {/* 14. Campaign Footer */}
-          <Footer onRegisterClick={handleRegisterClick} />
+          <Footer />
 
           {/* Official Event Poster Lightbox Modal */}
           <AnimatePresence>
@@ -174,10 +171,7 @@ export function App() {
           {/* Special Dedicated Alumni Homecoming Page */}
           <AnimatePresence>
             {alumniPageOpen && (
-              <AlumniPage
-                onClose={handleCloseAlumniPage}
-                onRegisterClick={handleRegisterClick}
-              />
+              <AlumniPage onClose={handleCloseAlumniPage} />
             )}
           </AnimatePresence>
 
@@ -186,7 +180,6 @@ export function App() {
             {facultyModalOpen && (
               <FacultyInvitationModal
                 onClose={() => setFacultyModalOpen(false)}
-                onRegisterClick={handleRegisterClick}
               />
             )}
           </AnimatePresence>

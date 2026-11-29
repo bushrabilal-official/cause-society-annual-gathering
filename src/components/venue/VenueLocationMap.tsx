@@ -8,18 +8,14 @@ import {
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
-import { EVENT_DATA, VENUE_EXPERIENCE } from '../../config/eventData';
+import { VENUE_EXPERIENCE } from '../../config/eventData';
 import { EDITORIAL_EASE } from '../../motion/variants';
 import { MagneticButton } from '../ui/MagneticButton';
 
-interface VenueLocationMapProps {
-  onRegisterClick: () => void;
-}
-
 /**
- * Venue Information, Direct Registration Action & Google Maps Panel.
+ * Venue Information & Google Maps Panel.
  */
-export function VenueLocationMap({ onRegisterClick }: VenueLocationMapProps) {
+export function VenueLocationMap() {
   const prefersReducedMotion = useReducedMotion();
   const { location } = VENUE_EXPERIENCE;
 
@@ -100,32 +96,19 @@ export function VenueLocationMap({ onRegisterClick }: VenueLocationMapProps) {
           </div>
         </div>
 
-        <div className="mt-7 pt-2 flex flex-col sm:flex-row gap-3">
-          <div className="flex-1">
-            <MagneticButton
-              variant="royal-plum"
-              size="lg"
-              fullWidth
-              onClick={onRegisterClick}
-              ariaLabel="Open official registration form"
-            >
-              {EVENT_DATA.registration.primaryCtaLabel}
-            </MagneticButton>
-          </div>
-          <div className="flex-1">
-            <MagneticButton
-              variant="ivory"
-              size="lg"
-              fullWidth
-              href={location.directionsUrl}
-              ariaLabel="Get Google Maps directions to AVIOR Marquee"
-            >
-              <span className="inline-flex items-center gap-2">
-                <span>Get Directions</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-            </MagneticButton>
-          </div>
+        <div className="mt-7 pt-2">
+          <MagneticButton
+            variant="ivory"
+            size="lg"
+            fullWidth
+            href={location.directionsUrl}
+            ariaLabel="Get Google Maps directions to AVIOR Marquee"
+          >
+            <span className="inline-flex items-center gap-2">
+              <span>Get Directions</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </span>
+          </MagneticButton>
         </div>
       </motion.div>
 

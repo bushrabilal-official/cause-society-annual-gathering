@@ -133,7 +133,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'highlights', label: 'Highlights', href: '#highlights', phaseStatus: 'active' },
   { id: 'venue', label: 'Venue', href: '#venue', phaseStatus: 'active' },
   { id: 'memories', label: 'Memories', href: '#memories', phaseStatus: 'active' },
-  { id: 'register', label: 'Register', href: '#register', phaseStatus: 'active' },
+  { id: 'register', label: 'Register', href: '#final-cta', phaseStatus: 'active' },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -652,7 +652,7 @@ export const REGISTRATION_EXPERIENCE = {
   instructions: [
     'Choose your category: Early Bird (PKR 3,400), Group (PKR 3,500), Alumni (PKR 3,500), Couple (PKR 3,600), or Standard (PKR 3,800).',
     'Send your pass fee via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570) — Title: Muhammad Sultan Khan.',
-    'Click Register Now (tally.so/r/2jalWj), fill in your details, and upload your payment screenshot (.png/.jpg/.jpeg/.webp, max 10 MB).',
+    'Submit your details and upload your payment screenshot (.png/.jpg/.jpeg/.webp, max 10 MB) on the official Tally form via the registration CTA.',
     'Advance registration is compulsory — no entry will be granted at AVIOR Marquee without confirmation. Queries: Affan (+92 317 5691257).',
   ],
   ctaNotePending:

@@ -24,16 +24,14 @@ import { MagneticButton } from '../ui/MagneticButton';
 
 interface FacultyInvitationModalProps {
   onClose: () => void;
-  onRegisterClick: () => void;
 }
 
 /**
  * Ornate Royal Parchment Invitation Card Modal dedicated to Respected Faculty Members,
- * with scrollable overflow, Lenis pause support, official payment info, and Register Now CTA.
+ * with scrollable overflow, Lenis pause support, and official payment info.
  */
 export function FacultyInvitationModal({
   onClose,
-  onRegisterClick,
 }: FacultyInvitationModalProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -263,15 +261,7 @@ export function FacultyInvitationModal({
             {FACULTY_INVITATION_CONTENT.footerWish}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <MagneticButton
-              variant="royal-plum"
-              size="lg"
-              onClick={onRegisterClick}
-            >
-              {EVENT_DATA.registration.primaryCtaLabel}
-            </MagneticButton>
-
+          <div className="mt-6 flex justify-center">
             <MagneticButton
               variant="dark-outline"
               size="md"

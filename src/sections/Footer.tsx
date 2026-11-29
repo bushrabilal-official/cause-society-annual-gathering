@@ -4,19 +4,14 @@ import { EVENT_DATA, FOOTER_CONTENT } from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
 import { useSmoothScroll } from '../motion/SmoothScrollProvider';
 import { CauseLogo } from '../components/ui/CauseLogo';
-import { MagneticButton } from '../components/ui/MagneticButton';
-
-interface FooterProps {
-  onRegisterClick: () => void;
-}
 
 /**
- * Phase 8 — Premium Campaign Footer
+ * Phase 8 — Campaign Footer
  * Architectural closing footer featuring Cause Society & CUST identity,
- * confirmed event anchor, Lenis quick navigation, configurable organizer contacts,
+ * confirmed event anchor, Lenis quick navigation, organizer contacts,
  * and closing phrase: "MADE FOR THE MOMENTS THAT MATTER."
  */
-export function Footer({ onRegisterClick }: FooterProps) {
+export function Footer() {
   const { scrollToTarget } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
 
@@ -114,7 +109,7 @@ export function Footer({ onRegisterClick }: FooterProps) {
             </nav>
           </div>
 
-          {/* Block 3: Contact Placeholders & Registration CTA */}
+          {/* Block 3: Official Contacts & Entry Policy */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <p className="text-[10.5px] font-semibold tracking-[0.24em] text-[#e6b84c] uppercase">
@@ -163,14 +158,13 @@ export function Footer({ onRegisterClick }: FooterProps) {
               </div>
             </div>
 
-            <div>
-              <MagneticButton
-                variant="royal-plum"
-                size="md"
-                onClick={onRegisterClick}
-              >
-                {EVENT_DATA.registration.primaryCtaLabel}
-              </MagneticButton>
+            <div className="rounded-xl border border-[#e6b84c]/22 bg-[#0b071a]/80 p-3.5 text-xs leading-relaxed text-[#c7bfd4]">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-[#f7d97e] uppercase">
+                Entry Policy
+              </p>
+              <p className="mt-1">
+                Advance registration is mandatory for entry at AVIOR Marquee. Dedicated on-site parking available.
+              </p>
             </div>
           </div>
         </div>

@@ -7,16 +7,12 @@ import { ensureGsapRegistered, gsap } from '../motion/gsapConfig';
 import { SectionShell } from '../components/layout/SectionShell';
 import { VenueLocationMap } from '../components/venue/VenueLocationMap';
 
-interface AviorVenueProps {
-  onRegisterClick: () => void;
-}
-
 /**
  * Phase 5 — AVIOR Marquee Cinematic Venue Experience ("AN EVENING IN A SETTING TO REMEMBER")
  * Streamlined to showcase a single AVIOR Marquee hero photograph alongside
- * verified venue details, registration action, and an interactive Google Map.
+ * verified venue details and an interactive Google Map.
  */
-export function AviorVenue({ onRegisterClick }: AviorVenueProps) {
+export function AviorVenue() {
   const bannerRef = useRef<HTMLDivElement>(null);
   const bannerImgRef = useRef<HTMLImageElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -145,8 +141,8 @@ export function AviorVenue({ onRegisterClick }: AviorVenueProps) {
           </div>
         </motion.div>
 
-        {/* 2. Location, Venue Information, Registration & Google Maps */}
-        <VenueLocationMap onRegisterClick={onRegisterClick} />
+        {/* 2. Location, Venue Information & Google Maps */}
+        <VenueLocationMap />
       </div>
     </SectionShell>
   );

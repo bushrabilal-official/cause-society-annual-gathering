@@ -10,20 +10,18 @@ interface MobileNavigationProps {
   activeId: string;
   onClose: () => void;
   onNavigate: (item: NavItem) => void;
-  onRegisterClick: () => void;
   onOpenPosterModal: () => void;
 }
 
 /**
- * Full-screen animated mobile navigation drawer with staggered links,
- * verified event quick info, and Register Now CTA.
+ * Full-screen animated mobile navigation drawer with staggered links
+ * and verified event quick info.
  */
 export function MobileNavigation({
   isOpen,
   activeId,
   onClose,
   onNavigate,
-  onRegisterClick,
   onOpenPosterModal,
 }: MobileNavigationProps) {
   return (
@@ -89,18 +87,7 @@ export function MobileNavigation({
               </span>
             </div>
 
-            <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <MagneticButton
-                variant="royal-plum"
-                size="lg"
-                onClick={() => {
-                  onClose();
-                  onRegisterClick();
-                }}
-                className="w-full"
-              >
-                {EVENT_DATA.registration.primaryCtaLabel}
-              </MagneticButton>
+            <div className="mt-2">
               <MagneticButton
                 variant="ivory"
                 size="lg"
@@ -109,7 +96,7 @@ export function MobileNavigation({
                   onClose();
                   onOpenPosterModal();
                 }}
-                className="w-full"
+                fullWidth
               >
                 Official Poster
               </MagneticButton>
