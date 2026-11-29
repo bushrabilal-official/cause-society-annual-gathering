@@ -40,10 +40,11 @@ export interface EventHighlightItem {
   title: string;
   subtitle: string;
   description: string;
-  status: 'confirmed' | 'planned';
+  status: 'confirmed' | 'planned' | 'mystery';
   statusLabel: string;
   imageSrc: string;
   imageAlt: string;
+  isMystery?: boolean;
 }
 
 /**
@@ -325,35 +326,23 @@ export const WHY_ATTEND_CONTENT = {
 export const HIGHLIGHTS_CONTENT = {
   eyebrow: 'Curated Experience',
   headline: "WHAT'S WAITING FOR YOU",
-  note: 'Major attractions confirmed for the evening alongside broad entertainment, activity categories, and mystery moments.',
+  note: 'Signature gathering moments, marquee hospitality, interactive activities, community warmth, and one closely guarded surprise.',
   items: [
     {
       id: 'grand-gathering',
       number: '01',
-      title: 'The Annual Gathering',
+      title: 'The 2nd Annual Gathering',
       subtitle: 'CUST • BS SE & AI',
       description:
-        'Students and faculty from Software Engineering and Artificial Intelligence uniting on Saturday, 19th December 2026 at AVIOR Marquee starting 11:00 AM.',
+        'Students, alumni, and faculty uniting on Saturday, 19th December 2026 at AVIOR Marquee starting 11:00 AM.',
       status: 'confirmed',
       statusLabel: 'Confirmed Event',
       imageSrc: EVENT_DATA.media.introCourtyardPlaceholder,
       imageAlt: 'Evening gathering ambiance under warm marquee arches',
     },
     {
-      id: 'qawali-night',
-      number: '02',
-      title: 'Qawali Night',
-      subtitle: 'Major Attraction • Music & Magic',
-      description:
-        'An evening of music, rhythm, and collective celebration as Qawali Night fills AVIOR Marquee with unforgettable atmosphere.',
-      status: 'confirmed',
-      statusLabel: 'Major Attraction',
-      imageSrc: EVENT_DATA.media.qawaliAtmospherePlaceholder,
-      imageAlt: 'Atmospheric Qawali Night stage lighting',
-    },
-    {
       id: 'marquee-experience',
-      number: '03',
+      number: '02',
       title: 'The Marquee Experience',
       subtitle: 'AVIOR Marquee, Islamabad',
       description:
@@ -364,52 +353,51 @@ export const HIGHLIGHTS_CONTENT = {
       imageAlt: 'Illuminated AVIOR Marquee facade',
     },
     {
-      id: 'gorilla-attraction',
-      number: '04',
-      title: 'Gorilla Special Attraction',
-      subtitle: 'GORILLA IS COMING',
-      description:
-        'A special appearance referred to by organizers as "GORILLA IS COMING" — details held under wraps until the event.',
-      status: 'confirmed',
-      statusLabel: 'Special Attraction',
-      imageSrc: EVENT_DATA.media.gorillaMascotPhoto,
-      imageAlt: 'Special Gorilla mascot costume attraction illuminated on stage',
-    },
-    {
       id: 'games-plays-entertainment',
-      number: '05',
+      number: '03',
       title: 'Games, Plays & Entertainment',
       subtitle: 'Throughout the Evening',
       description:
         'Fun games, interactive group activities, plays & skits, student performances, and lively entertainment moments.',
       status: 'planned',
-      statusLabel: 'Broad Activity Categories',
+      statusLabel: 'Activities & Stage',
       imageSrc: EVENT_DATA.media.marqueeInteriorPlaceholder,
       imageAlt: 'Marquee hall ready for evening activities and gathering',
     },
     {
-      id: 'friends-memories-surprises',
-      number: '06',
-      title: 'Friends, Surprises & Memories',
+      id: 'friends-memories-community',
+      number: '04',
+      title: 'Friends, Moments & Memories',
       subtitle: 'Community & Celebration',
       description:
-        'Friends, faculty & community sharing candid frames, surprise moments, and celebrations that last beyond university.',
+        'Friends, faculty & community sharing candid frames, laughter, and celebrations that last long after university.',
       status: 'planned',
-      statusLabel: 'Surprises & Keepsakes',
+      statusLabel: 'Community & Keepsakes',
       imageSrc: EVENT_DATA.media.photographyCornerPlaceholder,
       imageAlt: 'Vintage camera and glowing brass candle lanterns for evening portraits',
     },
+    {
+      id: 'special-surprise',
+      number: '05',
+      title: '??? — A SPECIAL SURPRISE',
+      subtitle: 'COMING AS A SURPRISE',
+      description:
+        'Something unexpected is waiting for you. Some experiences are better discovered in person.',
+      status: 'mystery',
+      statusLabel: 'SECRET EXPERIENCE',
+      imageSrc: EVENT_DATA.media.heroBackdropPlaceholder,
+      imageAlt: 'Blurred twilight atmospheric lights keeping the surprise concealed',
+      isMystery: true,
+    },
   ] as EventHighlightItem[],
   experiencePills: [
-    'Annual Gathering',
-    'Qawali Night',
-    'Gorilla Special Attraction',
+    '2nd Annual Gathering',
+    'The Marquee Experience',
     'Games & Activities',
     'Plays & Skits',
-    'Entertainment',
-    'Surprise Moments',
-    'Friends, Faculty & Community',
-    'Memories & Celebration',
+    'Student Performances',
+    'Friends & Community',
+    'Secret Surprise',
   ],
 } as const;
 
