@@ -431,6 +431,19 @@ export const GORILLA_TEASER = {
     'Organizer Teaser: "Gorilla" is an official special attraction — identity, role, and moment of appearance are intentionally kept under wraps.',
 } as const;
 
+export const SURPRISE_TEASER = {
+  eyebrow: 'Secret Attraction • Unannounced',
+  headline: 'SOME MOMENTS ARE KEPT OFF THE SCRIPT...',
+  callout: '??? — A SPECIAL SURPRISE',
+  subline:
+    'Something unexpected is waiting for you. Some experiences are better discovered in person.',
+  imageSrc: EVENT_DATA.media.heroBackdropPlaceholder,
+  imageAlt: 'Blurred ambient evening lighting keeping the surprise concealed',
+  badgeLabel: 'COMING AS A SURPRISE',
+  revealNote:
+    'Mystery Notice: Details remain strictly off the poster and schedule — wait for this live moment at AVIOR Marquee.',
+} as const;
+
 export interface ActivityCategoryItem {
   id: string;
   number: string;
@@ -579,8 +592,8 @@ export const REGISTRATION_EXPERIENCE = {
     isPricingPublished: true,
     currency: 'PKR',
     originalPrice: 3800,
-    discountedPrice: 3400,
-    discountBadgeLabel: 'Early Bird: PKR 3,400',
+    discountedPrice: 3500,
+    discountBadgeLabel: 'Early Bird: PKR 3,500',
     discountHeadline: 'Official Pass Categories & Discounts',
     eligibility:
       'Open to CUST BS SE & AI students, students from other departments, and CUST Alumni.',
@@ -594,8 +607,8 @@ export const REGISTRATION_EXPERIENCE = {
       {
         id: 'early-bird',
         label: 'Early Bird Pass',
-        price: 3400,
-        tag: 'Save PKR 400',
+        price: 3500,
+        tag: 'Save PKR 300',
         note: 'Lowest individual rate for early registrants',
       },
       {
@@ -630,7 +643,7 @@ export const REGISTRATION_EXPERIENCE = {
   } as RegistrationPricingConfig,
   instructionsTitle: 'Registration & Payment Guide',
   instructions: [
-    'Choose your category: Early Bird (PKR 3,400), Group (PKR 3,500), Alumni (PKR 3,500), Couple (PKR 3,600), or Standard (PKR 3,800).',
+    'Choose your category: Early Bird (PKR 3,500), Group (PKR 3,500), Alumni (PKR 3,500), Couple (PKR 3,600), or Standard (PKR 3,800).',
     'Send your pass fee via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570) — Title: Muhammad Sultan Khan.',
     'Submit your details and upload your payment screenshot (.png/.jpg/.jpeg/.webp, max 10 MB) on the official Tally form via the registration CTA.',
     'Advance registration is compulsory — no entry will be granted at AVIOR Marquee without confirmation. Queries: Affan (+92 317 5691257).',
@@ -999,14 +1012,14 @@ export const FAQ_CONTENT = {
       id: 'faq-fee',
       question: 'What is the registration fee & how do I pay?',
       answer:
-        'Standard registration is PKR 3,800 and Alumni tickets are PKR 3,500. Discounted categories include Early Bird (PKR 3,400), Group (PKR 3,500), and Couple (PKR 3,600). Payments can be sent to Muhammad Sultan Khan via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570), then upload the screenshot on the Tally form.',
+        'Standard registration is PKR 3,800 and Alumni tickets are PKR 3,500. Discounted categories include Early Bird (PKR 3,500), Group (PKR 3,500), and Couple (PKR 3,600). Payments can be sent to Muhammad Sultan Khan via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570), then upload the screenshot on the Tally form.',
       isVerified: true,
     },
     {
       id: 'faq-discount',
       question: 'Are Alumni & discounted passes available?',
       answer:
-        'Yes — Alumni tickets are PKR 3,500, Early Bird passes are PKR 3,400, Group passes are PKR 3,500, and Couple passes are PKR 3,600 (compared to PKR 3,800 standard).',
+        'Yes — Alumni tickets are PKR 3,500, Early Bird passes are PKR 3,500, Group passes are PKR 3,500, and Couple passes are PKR 3,600 (compared to PKR 3,800 standard).',
       isVerified: true,
     },
     {

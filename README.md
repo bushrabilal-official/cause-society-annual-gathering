@@ -44,7 +44,7 @@ Presented by **CAUSE Society** & the **Artificial Intelligence Community**
 
 | Pass Tier | Fee | Notes |
 | :--- | :---: | :--- |
-| **Early Bird Pass** | `PKR 3,400` | Lowest individual rate *(Save PKR 400)* |
+| **Early Bird Pass** | `PKR 3,500` | Lowest individual rate *(Save PKR 300)* |
 | **Group Pass** | `PKR 3,500` | Discounted pass rate when registering as a group |
 | **Alumni Ticket** | `PKR 3,500` | Special welcome rate for CUST graduates & alumni |
 | **Couple Pass** | `PKR 3,600` | Special discounted pass option for couples |
