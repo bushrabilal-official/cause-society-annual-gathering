@@ -133,6 +133,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', href: '#about', phaseStatus: 'active' },
   { id: 'highlights', label: 'Highlights', href: '#highlights', phaseStatus: 'active' },
   { id: 'venue', label: 'Venue', href: '#venue', phaseStatus: 'active' },
+  { id: 'leadership', label: 'Leadership', href: '#leadership', phaseStatus: 'active' },
   { id: 'memories', label: 'Memories', href: '#memories', phaseStatus: 'active' },
   { id: 'register', label: 'Register', href: '#final-cta', phaseStatus: 'active' },
 ];
@@ -1089,6 +1090,7 @@ export const FOOTER_CONTENT = {
     { label: 'Qawali & Gorilla', href: '#attractions' },
     { label: 'Activities', href: '#activities' },
     { label: 'AVIOR Venue', href: '#venue' },
+    { label: 'Leadership', href: '#leadership' },
     { label: 'Memories', href: '#memories' },
     { label: 'Timeline', href: '#timeline' },
     { label: 'FAQ', href: '#faq' },

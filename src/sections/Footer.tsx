@@ -5,13 +5,17 @@ import { EDITORIAL_EASE } from '../motion/variants';
 import { useSmoothScroll } from '../motion/SmoothScrollProvider';
 import { CauseLogo } from '../components/ui/CauseLogo';
 
+interface FooterProps {
+  onOpenLeadershipPage: () => void;
+}
+
 /**
  * Phase 8 — Campaign Footer
  * Architectural closing footer featuring Cause Society & CUST identity,
  * confirmed event anchor, Lenis quick navigation, organizer contacts,
  * and closing phrase: "MADE FOR THE MOMENTS THAT MATTER."
  */
-export function Footer() {
+export function Footer({ onOpenLeadershipPage }: FooterProps) {
   const { scrollToTarget } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
 
@@ -99,6 +103,10 @@ export function Footer() {
                   href={link.href}
                   onClick={(e) => {
                     e.preventDefault();
+                    if (link.href === '#leadership') {
+                      onOpenLeadershipPage();
+                      return;
+                    }
                     scrollToTarget(link.href);
                   }}
                   className="text-xs sm:text-sm text-[#c7bfd4] transition-colors hover:text-[#f7d97e]"
