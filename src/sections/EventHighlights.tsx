@@ -15,7 +15,7 @@ export function EventHighlights() {
   const prefersReducedMotion = useReducedMotion();
 
   const spotlightItems = HIGHLIGHTS_CONTENT.items.slice(0, 2);
-  const archPillars = HIGHLIGHTS_CONTENT.items.slice(2, 5);
+  const archPillars = HIGHLIGHTS_CONTENT.items.slice(2, 6);
 
   useEffect(() => {
     if (prefersReducedMotion || !highlightsGridRef.current) return;
@@ -90,14 +90,9 @@ export function EventHighlights() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {archPillars.map((item, idx) => (
-            <HighlightPanel
-              key={item.id}
-              item={item}
-              variant="arch"
-              colSpanClass={idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''}
-            />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {archPillars.map((item) => (
+            <HighlightPanel key={item.id} item={item} variant="arch" />
           ))}
         </div>
       </div>

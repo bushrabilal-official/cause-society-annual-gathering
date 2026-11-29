@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, Clock3, HelpCircle, Sparkles } from 'lucide-react';
+import { CheckCircle2, Clock3 } from 'lucide-react';
 import type { EventHighlightItem } from '../../config/eventData';
 import { SILK_EASE } from '../../motion/variants';
 
@@ -10,8 +10,7 @@ interface HighlightPanelProps {
 }
 
 /**
- * Reusable editorial showcase panel for Event Highlights,
- * including a heavily blurred mystery Surprise card treatment when `item.isMystery` is true.
+ * Reusable editorial showcase panel for Event Highlights.
  */
 export function HighlightPanel({
   item,
@@ -20,7 +19,6 @@ export function HighlightPanel({
 }: HighlightPanelProps) {
   const prefersReducedMotion = useReducedMotion();
   const isConfirmed = item.status === 'confirmed';
-  const isMystery = Boolean(item.isMystery || item.status === 'mystery');
 
   if (variant === 'spotlight') {
     return (
@@ -80,79 +78,15 @@ export function HighlightPanel({
 
   return (
     <article
-      className={`highlight-stagger-card arch-card-top group relative ${colSpanClass} h-[395px] sm:h-[430px] overflow-hidden border bg-[#130c2b] shadow-[0_22px_54px_-14px_rgba(23,18,38,0.45)] ${
-        isMystery
-          ? 'border-[#f7d97e]/65 shadow-[0_24px_60px_-10px_rgba(74,21,100,0.55)]'
-          : 'border-[#9a742b]/50'
-      }`}
+      className={`highlight-stagger-card arch-card-top group relative ${colSpanClass} h-[395px] sm:h-[425px] overflow-hidden border border-[#9a742b]/50 bg-[#130c2b] shadow-[0_22px_54px_-14px_rgba(23,18,38,0.4)]`}
     >
       <img
         src={item.imageSrc}
         alt={item.imageAlt}
         loading="lazy"
-        className={`h-full w-full object-cover transition-all duration-700 ease-out ${
-          isMystery
-            ? 'scale-110 blur-[18px] brightness-[0.58] saturate-[1.15] group-hover:scale-[1.16] group-hover:blur-[14px]'
-            : 'group-hover:scale-[1.07]'
-        }`}
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
       />
-
-      {/* Atmospheric Dark Scrim */}
-      <div
-        className={`absolute inset-0 ${
-          isMystery
-            ? 'bg-gradient-to-t from-[#05020e] via-[#13092b]/72 to-[#070412]/55'
-            : 'bg-gradient-to-t from-[#070412] via-[#0b071a]/55 to-[#070412]/10'
-        }`}
-      />
-
-      {/* Extra Ambient Mystery Radial Glow & Animated Question Marks */}
-      {isMystery && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-28"
-        >
-          <div
-            className="absolute inset-0 opacity-65"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 50% 42%, rgba(230, 184, 76, 0.22) 0%, rgba(91, 24, 120, 0.26) 45%, transparent 72%)',
-            }}
-          />
-
-          <motion.div
-            animate={
-              prefersReducedMotion
-                ? undefined
-                : {
-                    y: [0, -6, 0],
-                    scale: [1, 1.05, 1],
-                  }
-            }
-            transition={{
-              duration: 3.6,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[#f7d97e]/55 bg-[#0b071a]/75 shadow-[0_0_38px_rgba(247,217,126,0.28)] backdrop-blur-md transition-transform duration-500 group-hover:scale-110"
-          >
-            <span className="absolute -inset-2 rounded-full border border-[#e6b84c]/25" />
-            <span className="font-serif-display text-4xl font-semibold tracking-widest text-[#f7d97e] select-none">
-              ???
-            </span>
-          </motion.div>
-
-          <motion.span
-            animate={
-              prefersReducedMotion ? undefined : { opacity: [0.55, 0.95, 0.55] }
-            }
-            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="mt-3 text-[9.5px] font-semibold tracking-[0.28em] text-[#f7d97e]/85 uppercase"
-          >
-            Hidden Until Gathering Night
-          </motion.span>
-        </div>
-      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/55 to-[#070412]/10" />
 
       {/* Centered Numeral Only Near Arch Crown (Zero Edge/Capsule Clipping) */}
       <div className="absolute top-5 inset-x-0 flex justify-center">
@@ -161,21 +95,17 @@ export function HighlightPanel({
         </span>
       </div>
 
-      {/* Status Capsule & Typography Placed Safely in Full-Width Flat Bottom Area */}
+      {/* Status Capsule Placed Safely in Full-Width Flat Bottom Area */}
       <div className="absolute bottom-5 left-5 right-5">
         <div className="mb-2">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.14em] uppercase backdrop-blur-sm ${
-              isMystery
-                ? 'border-[#f7d97e]/70 bg-[#2d0c42]/88 text-[#f7d97e]'
-                : isConfirmed
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.12em] uppercase backdrop-blur-sm ${
+              isConfirmed
                 ? 'border-[#e6b84c]/60 bg-[#0e0a18]/85 text-[#f7d97e]'
                 : 'border-[#f8f4ec]/30 bg-[#0e0a18]/78 text-[#dbd3e8]'
             }`}
           >
-            {isMystery ? (
-              <Sparkles className="h-3 w-3 shrink-0" />
-            ) : isConfirmed ? (
+            {isConfirmed ? (
               <CheckCircle2 className="h-3 w-3 shrink-0" />
             ) : (
               <Clock3 className="h-3 w-3 shrink-0" />
@@ -183,9 +113,7 @@ export function HighlightPanel({
             {item.statusLabel}
           </span>
         </div>
-
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#e6b84c] uppercase">
-          {isMystery && <HelpCircle className="h-3 w-3 shrink-0" />}
+        <span className="block text-[10px] font-semibold tracking-[0.2em] text-[#e6b84c] uppercase">
           {item.subtitle}
         </span>
         <h3 className="font-serif-display mt-1 text-xl sm:text-2xl font-semibold text-[#f8f4ec]">
