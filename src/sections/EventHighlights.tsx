@@ -1,52 +1,40 @@
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HIGHLIGHTS_CONTENT } from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
-import { ensureGsapRegistered, gsap } from '../motion/gsapConfig';
+import { ScrollTrigger } from '../motion/gsapConfig';
 import { SectionShell } from '../components/layout/SectionShell';
-import { HighlightPanel } from '../components/highlights/HighlightPanel';
+import { MainGatheringPortalCard } from '../components/highlights/MainGatheringPortalCard';
+import { ExperienceUniverseOrbit } from '../components/highlights/ExperienceUniverseOrbit';
 
 /**
- * Phase 3 + Additional Experiences — Event Highlights ("WHAT'S WAITING FOR YOU")
- * Showcases major attractions & general activity categories on Old Parchment.
+ * Interactive 3D Event Highlights Universe ("WHAT'S WAITING FOR YOU"):
+ * 1. Initial State: Prominent 3D glassmorphic/skeuomorphic "The 2nd Annual Gathering" card
+ * 2. Expanded State: 7 interactive experiences orbiting a central Gathering medallion
  */
 export function EventHighlights() {
-  const highlightsGridRef = useRef<HTMLDivElement>(null);
+  const [universeOpen, setUniverseOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const spotlightItems = HIGHLIGHTS_CONTENT.items.slice(0, 2);
-  const archPillars = HIGHLIGHTS_CONTENT.items.slice(2, 6);
-
   useEffect(() => {
-    if (prefersReducedMotion || !highlightsGridRef.current) return;
-    ensureGsapRegistered();
-
-    const ctx = gsap.context(() => {
-      gsap.from('.highlight-stagger-card', {
-        y: 34,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.11,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: highlightsGridRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
-    }, highlightsGridRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+    const id = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 450);
+    return () => window.clearTimeout(id);
+  }, [universeOpen]);
 
   return (
-    <SectionShell id="highlights" tone="ivory" className="py-20 sm:py-28 overflow-hidden">
+    <SectionShell
+      id="highlights"
+      tone="ivory"
+      className="py-20 sm:py-28 overflow-x-clip"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#9a742b]/45 to-transparent"
       />
 
+      {/* Editorial Section Header */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between border-b border-[#4a3219]/20 pb-8">
         <div>
           <motion.div
@@ -78,23 +66,21 @@ export function EventHighlights() {
         </p>
       </div>
 
-      <div ref={highlightsGridRef} className="mt-10 sm:mt-12 space-y-6 sm:space-y-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {spotlightItems.map((item, idx) => (
-            <HighlightPanel
-              key={item.id}
-              item={item}
-              variant="spotlight"
-              colSpanClass={idx === 0 ? 'lg:col-span-7' : 'lg:col-span-5'}
+      {/* State Switcher: Main Portal Card <-> 3D Interactive 7-Experience Universe */}
+      <div className="mt-10 sm:mt-14">
+        <AnimatePresence mode="wait">
+          {!universeOpen ? (
+            <MainGatheringPortalCard
+              key="portal-card"
+              onExplore={() => setUniverseOpen(true)}
             />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {archPillars.map((item) => (
-            <HighlightPanel key={item.id} item={item} variant="arch" />
-          ))}
-        </div>
+          ) : (
+            <ExperienceUniverseOrbit
+              key="orbit-universe"
+              onBack={() => setUniverseOpen(false)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </SectionShell>
   );

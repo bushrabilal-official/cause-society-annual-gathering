@@ -357,3 +357,4 @@ export function LeadershipPage({ onClose }: LeadershipPageProps) {
     </motion.div>
   );
 }
+

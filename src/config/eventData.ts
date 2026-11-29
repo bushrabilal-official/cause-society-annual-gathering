@@ -34,16 +34,17 @@ export interface WhyAttendItem {
   imageAlt: string;
 }
 
-export interface EventHighlightItem {
+export interface EventExperienceItem {
   id: string;
   number: string;
   title: string;
-  subtitle: string;
+  label?: string;
+  category: string;
+  shortDescription: string;
   description: string;
-  status: 'confirmed' | 'planned';
-  statusLabel: string;
   imageSrc: string;
   imageAlt: string;
+  accentTone: 'gold' | 'plum' | 'amber' | 'violet';
 }
 
 /**
@@ -324,94 +325,114 @@ export const WHY_ATTEND_CONTENT = {
    Broad activity categories & unconfirmed timings are clearly labeled.
    ========================================================================== */
 export const HIGHLIGHTS_CONTENT = {
-  eyebrow: 'Curated Experience',
+  eyebrow: 'Interactive Event Universe',
   headline: "WHAT'S WAITING FOR YOU",
-  note: 'Major attractions confirmed for the evening alongside broad entertainment, activity categories, and mystery moments.',
-  items: [
+  note: 'Open The 2nd Annual Gathering entrance card to explore all seven experiences in orbit.',
+  mainCard: {
+    eyebrow: 'Saturday, 19th December 2026 • 11:00 AM',
+    title: 'The 2nd Annual Gathering',
+    subtitle: 'CUST • BS SE & AI • AVIOR Marquee, Islamabad',
+    description:
+      'Step inside the Cause Society 2nd Annual Gathering × Qawali Evening — where fellowship, music, food, surprises, and celebration come together beneath one roof.',
+    ctaLabel: 'EXPLORE THE EXPERIENCES',
+    ctaHint: 'Click to launch the 7-experience 3D universe',
+    imageSrc: EVENT_DATA.media.introCourtyardPlaceholder,
+    imageAlt: 'Cause Society 2nd Annual Gathering warm evening marquee lights',
+  },
+  experiences: [
     {
-      id: 'grand-gathering',
+      id: 'exp-qawali',
       number: '01',
-      title: 'The 2nd Annual Gathering',
-      subtitle: 'CUST • BS SE & AI',
-      description:
-        'Students, alumni, and faculty uniting on Saturday, 19th December 2026 at AVIOR Marquee starting 11:00 AM.',
-      status: 'confirmed',
-      statusLabel: 'Confirmed Event',
-      imageSrc: EVENT_DATA.media.introCourtyardPlaceholder,
-      imageAlt: 'Evening gathering ambiance under warm marquee arches',
-    },
-    {
-      id: 'qawali-night',
-      number: '02',
       title: 'Qawali Night',
-      subtitle: 'Major Attraction • Music & Magic',
+      category: 'Music & Celebration',
+      shortDescription:
+        'Music, rhythm, and collective celebration beneath warm marquee lights.',
       description:
-        'An evening of music, rhythm, and collective celebration as Qawali Night fills AVIOR Marquee with unforgettable atmosphere.',
-      status: 'confirmed',
-      statusLabel: 'Major Attraction',
-      imageSrc: EVENT_DATA.media.qawaliAtmospherePlaceholder,
-      imageAlt: 'Atmospheric Qawali Night stage lighting',
+        'An evening of music, rhythm, and collective celebration as Qawali Night fills AVIOR Marquee with an unforgettable atmosphere.',
+      imageSrc: '/media/highlight-qawali-evening.jpg',
+      imageAlt: 'Qawali Night live performance atmosphere at AVIOR Marquee',
+      accentTone: 'gold',
     },
     {
-      id: 'marquee-experience',
+      id: 'exp-lunch',
+      number: '02',
+      title: 'Lunch',
+      category: 'Food & Gathering',
+      shortDescription:
+        'A shared gathering meal hosted together inside the marquee dining hall.',
+      description:
+        'Share Lunch together as a university community at AVIOR Marquee — bringing classmates, alumni, and faculty around welcoming tables during the gathering.',
+      imageSrc: '/media/highlight-marquee-dining.jpg',
+      imageAlt: 'Classical chandelier-lit banquet dining hall prepared for Lunch',
+      accentTone: 'amber',
+    },
+    {
+      id: 'exp-gorilla',
       number: '03',
-      title: 'The Marquee Experience',
-      subtitle: 'AVIOR Marquee, Islamabad',
+      label: 'Gorilla Attraction',
+      title: 'GORILLA IS COMING',
+      category: 'Special Attraction',
+      shortDescription:
+        'Special mascot appearance revealed by organizers — details under wraps.',
       description:
-        'Hosted at AVIOR Marquee on Main Gulberg Expressway — classical arched halls and illuminated evening warmth.',
-      status: 'confirmed',
-      statusLabel: 'Confirmed Venue',
-      imageSrc: EVENT_DATA.media.heroMarqueeReal,
-      imageAlt: 'Illuminated AVIOR Marquee facade',
+        'A special attraction revealed by the organizers. More details will be discovered at the event.',
+      imageSrc: '/media/gorilla-costume-teaser.jpg',
+      imageAlt: 'Gorilla costume mascot attraction illuminated on stage',
+      accentTone: 'plum',
     },
     {
-      id: 'gorilla-attraction',
+      id: 'exp-performances',
       number: '04',
-      title: 'Gorilla Special Attraction',
-      subtitle: 'GORILLA IS COMING',
+      title: 'Performances',
+      category: 'Student Entertainment',
+      shortDescription:
+        'Student showcases, plays, skits, and creative talent live on stage.',
       description:
-        'A special appearance referred to by organizers as "GORILLA IS COMING" — details held under wraps until the event.',
-      status: 'confirmed',
-      statusLabel: 'Special Attraction',
-      imageSrc: EVENT_DATA.media.gorillaMascotPhoto,
-      imageAlt: 'Special Gorilla mascot costume attraction illuminated on stage',
+        'Enjoy student performances, creative expressions, plays, skits, and entertaining moments throughout the gathering.',
+      imageSrc: '/media/intro-gathering-heritage.jpg',
+      imageAlt: 'Warm evening gathering stage and courtyard atmosphere',
+      accentTone: 'violet',
     },
     {
-      id: 'games-plays-entertainment',
+      id: 'exp-games-activities',
       number: '05',
-      title: 'Games, Plays & Entertainment',
-      subtitle: 'Throughout the Evening',
+      title: 'Games, Activities & Entertainment',
+      category: 'Interactive Experiences',
+      shortDescription:
+        'Engaging games, group activities, and lively crowd entertainment.',
       description:
-        'Fun games, interactive group activities, plays & skits, student performances, and lively entertainment moments.',
-      status: 'planned',
-      statusLabel: 'Broad Activity Categories',
-      imageSrc: EVENT_DATA.media.marqueeInteriorPlaceholder,
-      imageAlt: 'Marquee hall ready for evening activities and gathering',
+        'Be part of engaging games, group activities, fun challenges, and lively entertainment throughout the gathering.',
+      imageSrc: '/media/highlight-photography-memories.jpg',
+      imageAlt: 'Friends gathered in warm ambient celebration lighting',
+      accentTone: 'gold',
     },
     {
-      id: 'friends-memories-surprises',
+      id: 'exp-challenges',
       number: '06',
-      title: 'Friends, Surprises & Memories',
-      subtitle: 'Community & Celebration',
+      title: 'Challenges',
+      category: 'Fun & Participation',
+      shortDescription:
+        'Exciting group participation, friendly competition, and shared laughs.',
       description:
-        'Friends, faculty & community sharing candid frames, surprise moments, and celebrations that last beyond university.',
-      status: 'planned',
-      statusLabel: 'Surprises & Keepsakes',
-      imageSrc: EVENT_DATA.media.photographyCornerPlaceholder,
-      imageAlt: 'Vintage camera and glowing brass candle lanterns for evening portraits',
+        'Take part in exciting challenges, enjoy friendly competition, and create unforgettable moments with fellow students.',
+      imageSrc: '/media/avior-marquee-entrance.jpg',
+      imageAlt: 'Grand illuminated marquee steps welcoming student participation',
+      accentTone: 'amber',
     },
-  ] as EventHighlightItem[],
-  experiencePills: [
-    '2nd Annual Gathering',
-    'Qawali Night',
-    'Gorilla Special Attraction',
-    'Games & Activities',
-    'Plays & Skits',
-    'Entertainment',
-    'Surprise Moments',
-    'Friends, Faculty & Community',
-    'Memories & Celebration',
-  ],
+    {
+      id: 'exp-marquee',
+      number: '07',
+      title: 'The Marquee Experience',
+      category: 'Confirmed Venue',
+      shortDescription:
+        'Classical arched halls & twilight warmth along Gulberg Expressway.',
+      description:
+        'Experience the celebration at AVIOR Marquee, Islamabad, featuring classical arched halls and an illuminated evening atmosphere.',
+      imageSrc: '/media/avior-marquee-hero.jpg',
+      imageAlt: 'AVIOR Marquee neoclassical exterior illuminated at twilight',
+      accentTone: 'plum',
+    },
+  ] as EventExperienceItem[],
 } as const;
 
 /* ==========================================================================
