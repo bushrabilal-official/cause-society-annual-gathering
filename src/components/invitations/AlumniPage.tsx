@@ -17,6 +17,7 @@ import {
   EVENT_DATA,
 } from '../../config/eventData';
 import { EDITORIAL_EASE, SILK_EASE } from '../../motion/variants';
+import { useSmoothScroll } from '../../motion/SmoothScrollProvider';
 import { CauseLogo } from '../ui/CauseLogo';
 import { MagneticButton } from '../ui/MagneticButton';
 import { MughalArchFrame } from '../ui/MughalArchFrame';
@@ -35,10 +36,12 @@ interface AlumniPageProps {
 export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const { lenis } = useSmoothScroll();
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    lenis?.stop();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -46,9 +49,10 @@ export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      lenis?.start();
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, [onClose, lenis]);
 
   const handleCopy = (id: string, value: string) => {
     navigator.clipboard?.writeText(value);
@@ -61,11 +65,12 @@ export function AlumniPage({ onClose, onRegisterClick }: AlumniPageProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Special Alumni Welcome Page"
+      data-lenis-prevent
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
       transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-      className="fixed inset-0 z-[96] overflow-y-auto bg-[#070412] text-[#f8f4ec]"
+      className="fixed inset-0 z-[96] overflow-y-auto overscroll-contain bg-[#070412] text-[#f8f4ec]"
     >
       {/* Top Sticky Return Bar */}
       <header className="sticky top-0 z-30 border-b border-[#e6b84c]/25 bg-[#070412]/90 backdrop-blur-md">

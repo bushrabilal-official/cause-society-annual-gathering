@@ -168,31 +168,38 @@ export function HeroContent({
           transition={{ duration: 0.85, delay: 0.52, ease: EDITORIAL_EASE }}
           className="lg:col-span-5 flex flex-col items-stretch lg:items-end gap-3.5"
         >
-          {/* Animated Floating Special Invitations: Alumni & Faculty */}
-          <div className="flex flex-wrap items-center justify-start lg:justify-end gap-2.5 w-full max-w-md">
+          {/* Animated Glowing Special Invitations: Alumni & Faculty */}
+          <div className="flex flex-wrap items-center justify-start lg:justify-end gap-3 w-full max-w-md">
             <motion.button
               type="button"
               onClick={onOpenAlumniPage}
               animate={
                 prefersReducedMotion
                   ? undefined
-                  : { y: [0, -5, 0] }
+                  : {
+                      y: [0, -5, 0],
+                      boxShadow: [
+                        '0 0 18px rgba(247,217,126,0.32), 0 12px 28px rgba(7,4,18,0.6)',
+                        '0 0 32px rgba(247,217,126,0.68), 0 16px 36px rgba(230,184,76,0.38)',
+                        '0 0 18px rgba(247,217,126,0.32), 0 12px 28px rgba(7,4,18,0.6)',
+                      ],
+                    }
               }
               transition={{
-                duration: 3.4,
+                duration: 2.8,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               data-cursor="interactive"
-              className="group relative inline-flex items-center gap-2 rounded-full border border-[#f7d97e]/75 bg-gradient-to-r from-[#4a154b]/95 via-[#2e0c39]/95 to-[#171226]/95 px-4 py-2 text-left shadow-[0_12px_30px_rgba(230,184,76,0.24)] backdrop-blur-md cursor-pointer overflow-hidden"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-[#f7d97e] bg-gradient-to-r from-[#5a1752] via-[#370d44] to-[#171226] px-4 py-2 text-left ring-1 ring-[#f7d97e]/50 backdrop-blur-md cursor-pointer overflow-hidden"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#f7d97e]/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#f7d97e]/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               />
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f7d97e]/15 text-[#f7d97e]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f7d97e]/20 text-[#f7d97e] shadow-[0_0_12px_rgba(247,217,126,0.5)]">
                 <GraduationCap className="h-3.5 w-3.5" />
               </span>
               <span className="relative z-10 flex flex-col leading-tight">
@@ -211,24 +218,31 @@ export function HeroContent({
               animate={
                 prefersReducedMotion
                   ? undefined
-                  : { y: [0, -5, 0] }
+                  : {
+                      y: [0, -5, 0],
+                      boxShadow: [
+                        '0 0 18px rgba(247,217,126,0.34), 0 12px 28px rgba(7,4,18,0.6)',
+                        '0 0 32px rgba(247,217,126,0.72), 0 16px 36px rgba(230,184,76,0.4)',
+                        '0 0 18px rgba(247,217,126,0.34), 0 12px 28px rgba(7,4,18,0.6)',
+                      ],
+                    }
               }
               transition={{
-                duration: 3.4,
-                delay: 1.5,
+                duration: 2.8,
+                delay: 1.35,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               data-cursor="interactive"
-              className="bg-parchment-card group relative inline-flex items-center gap-2 rounded-full border border-[#9a742b]/85 px-4 py-2 text-left shadow-[0_12px_30px_rgba(7,4,18,0.5)] cursor-pointer overflow-hidden"
+              className="bg-parchment-card group relative inline-flex items-center gap-2 rounded-full border border-[#f7d97e] px-4 py-2 text-left ring-1 ring-[#f7d97e]/55 cursor-pointer overflow-hidden"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               />
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#171226] text-[#f7d97e]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#171226] text-[#f7d97e] shadow-[0_0_12px_rgba(247,217,126,0.45)]">
                 <Award className="h-3.5 w-3.5" />
               </span>
               <span className="relative z-10 flex flex-col leading-tight">

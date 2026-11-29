@@ -1167,5 +1167,5 @@ export const FACULTY_INVITATION_CONTENT = {
     'Muhammad Sultan — President, CAUSE Society',
   ],
   footerWish:
-    'Your gracious presence will make this 2nd Annual Gathering truly unforgettable.',
+    'Your gracious presence will make this 2nd Annual Gathering truly memorable. Please confirm your attendance by registering through our official Tally form prior to arrival.',
 } as const;

@@ -186,6 +186,7 @@ export function App() {
             {facultyModalOpen && (
               <FacultyInvitationModal
                 onClose={() => setFacultyModalOpen(false)}
+                onRegisterClick={handleRegisterClick}
               />
             )}
           </AnimatePresence>
