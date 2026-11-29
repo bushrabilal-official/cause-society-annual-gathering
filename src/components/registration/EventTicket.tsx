@@ -207,7 +207,7 @@ export function EventTicket({ pricing }: EventTicketProps) {
             </span>
             <h3 className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
               <span className="font-script-accent text-gold-gradient text-3xl sm:text-4xl">
-                Annual Gathering
+                2nd Annual Gathering
               </span>
               <span className="font-serif-display italic text-xl sm:text-2xl font-semibold text-[#f7d97e]">
                 × Qawali Evening

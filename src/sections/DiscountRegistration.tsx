@@ -1,12 +1,16 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Calendar,
   Check,
   Clock,
+  Copy,
   Info,
+  Landmark,
   MapPin,
   Tag,
   Ticket,
+  Upload,
 } from 'lucide-react';
 import {
   EVENT_DATA,
@@ -30,8 +34,15 @@ interface DiscountRegistrationProps {
 export function DiscountRegistration({
   onRegisterClick,
 }: DiscountRegistrationProps) {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const { pricing, instructions, instructionsTitle } = REGISTRATION_EXPERIENCE;
+
+  const handleCopyAccount = (id: string, accountNumber: string) => {
+    navigator.clipboard?.writeText(accountNumber);
+    setCopiedId(id);
+    window.setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
+  };
 
   const hasLivePrice =
     pricing.isPricingPublished &&
@@ -163,6 +174,62 @@ export function DiscountRegistration({
                     {pricing.entryPolicy}
                   </p>
                 </div>
+              </div>
+
+              {/* Official Payment Methods from Tally */}
+              <div className="mt-5 border-t border-[#e6b84c]/20 pt-5">
+                <div className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase">
+                  <Landmark className="h-3.5 w-3.5" />
+                  <span>Official Payment Methods</span>
+                </div>
+
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {EVENT_DATA.payment.methods.map((method) => {
+                    const isCopied = copiedId === method.id;
+                    return (
+                      <div
+                        key={method.id}
+                        className="rounded-xl border border-[#e6b84c]/25 bg-[#070412]/70 p-3 flex flex-col justify-between gap-2.5"
+                      >
+                        <div>
+                          <span className="block text-[10px] font-semibold tracking-[0.14em] text-[#f7d97e] uppercase">
+                            {method.provider}
+                          </span>
+                          <span className="mt-1 block text-[11px] text-[#c7bfd4]">
+                            {method.accountTitle}
+                          </span>
+                          <span className="mt-0.5 block font-mono text-xs font-semibold text-[#f8f4ec]">
+                            {method.accountNumber}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyAccount(method.id, method.accountNumber)
+                          }
+                          className="inline-flex w-fit items-center gap-1 rounded-full border border-[#e6b84c]/35 bg-[#130c2b] px-2.5 py-0.5 text-[10px] font-medium text-[#f7d97e] transition-colors hover:border-[#f7d97e] cursor-pointer"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-2.5 w-2.5" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-2.5 w-2.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-[#dbd3e8]">
+                  <Upload className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e6b84c]" />
+                  <span>{EVENT_DATA.payment.screenshotRequirement}</span>
+                </p>
               </div>
             </motion.div>
           </div>

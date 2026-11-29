@@ -21,6 +21,8 @@ import { HeroContent } from '../components/hero/HeroContent';
 interface HeroSectionProps {
   onOpenPosterModal: () => void;
   onRegisterClick: () => void;
+  onOpenAlumniPage: () => void;
+  onOpenFacultyCard: () => void;
 }
 
 function renderStripIcon(iconName: QuickHighlight['iconName']) {
@@ -50,6 +52,8 @@ function renderStripIcon(iconName: QuickHighlight['iconName']) {
 export function HeroSection({
   onOpenPosterModal,
   onRegisterClick,
+  onOpenAlumniPage,
+  onOpenFacultyCard,
 }: HeroSectionProps) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const heroContainerRef = useRef<HTMLElement>(null);
@@ -88,6 +92,8 @@ export function HeroSection({
             onRegisterClick={onRegisterClick}
             onExploreClick={handleExploreClick}
             onOpenPosterModal={onOpenPosterModal}
+            onOpenAlumniPage={onOpenAlumniPage}
+            onOpenFacultyCard={onOpenFacultyCard}
           />
         </div>
 

@@ -20,11 +20,27 @@ import { FaqSection } from './sections/FaqSection';
 import { DiscountRegistration } from './sections/DiscountRegistration';
 import { FinalCTA } from './sections/FinalCTA';
 import { Footer } from './sections/Footer';
+import { AlumniPage } from './components/invitations/AlumniPage';
+import { FacultyInvitationModal } from './components/invitations/FacultyInvitationModal';
 import { EDITORIAL_EASE } from './motion/variants';
 
 export function App() {
   const [introDone, setIntroDone] = useState(false);
   const [posterModalOpen, setPosterModalOpen] = useState(false);
+  const [alumniPageOpen, setAlumniPageOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#alumni'
+  );
+  const [facultyModalOpen, setFacultyModalOpen] = useState(false);
+
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === '#alumni') {
+        setAlumniPageOpen(true);
+      }
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
 
   useEffect(() => {
     if (!posterModalOpen) return;
@@ -36,6 +52,18 @@ export function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [posterModalOpen]);
+
+  const handleOpenAlumniPage = () => {
+    window.history.replaceState(null, '', '#alumni');
+    setAlumniPageOpen(true);
+  };
+
+  const handleCloseAlumniPage = () => {
+    setAlumniPageOpen(false);
+    if (window.location.hash === '#alumni') {
+      window.history.replaceState(null, '', '#hero');
+    }
+  };
 
   const handleRegisterClick = () => {
     window.open(EVENT_DATA.registration.googleFormUrl, '_blank', 'noopener,noreferrer');
@@ -59,6 +87,8 @@ export function App() {
             <HeroSection
               onOpenPosterModal={() => setPosterModalOpen(true)}
               onRegisterClick={handleRegisterClick}
+              onOpenAlumniPage={handleOpenAlumniPage}
+              onOpenFacultyCard={() => setFacultyModalOpen(true)}
             />
 
             {/* 2. Event Introduction (Old Parchment) */}
@@ -138,6 +168,25 @@ export function App() {
                   />
                 </motion.div>
               </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Special Dedicated Alumni Homecoming Page */}
+          <AnimatePresence>
+            {alumniPageOpen && (
+              <AlumniPage
+                onClose={handleCloseAlumniPage}
+                onRegisterClick={handleRegisterClick}
+              />
+            )}
+          </AnimatePresence>
+
+          {/* Royal Parchment Faculty Invitation Card Modal */}
+          <AnimatePresence>
+            {facultyModalOpen && (
+              <FacultyInvitationModal
+                onClose={() => setFacultyModalOpen(false)}
+              />
             )}
           </AnimatePresence>
         </div>

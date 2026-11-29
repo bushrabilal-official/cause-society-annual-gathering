@@ -59,8 +59,9 @@ export const EVENT_DATA = {
   cohort: 'BS SE & AI',
   organizers: ['CAUSE Society', 'Artificial Intelligence Community'],
   brandTitle: 'CAUSE',
-  brandSubtitle: 'ANNUAL GATHERING',
-  eventTitle: 'Annual Gathering × Qawali Evening',
+  brandSubtitle: '2ND ANNUAL GATHERING',
+  editionLabel: '2nd Annual Gathering',
+  eventTitle: '2nd Annual Gathering × Qawali Evening',
   posterExactTagline: 'JOIN US FOR AN UNFORGETTABLE',
   posterVenueTagline: 'THE VENUE IS HERE!',
   posterFooterNote: 'STAY TUNED FOR MORE UPDATES!',
@@ -89,6 +90,30 @@ export const EVENT_DATA = {
     isFormLive: true,
     statusText: 'Registration Open',
   },
+  payment: {
+    screenshotRequirement:
+      'Upload your payment screenshot (.png, .jpg, .jpeg, .webp — max 10 MB) inside the Tally registration form.',
+    methods: [
+      {
+        id: 'easypaisa',
+        provider: 'EasyPaisa',
+        accountTitle: 'Muhammad Sultan Khan',
+        accountNumber: '03015328063',
+      },
+      {
+        id: 'js-zindagi',
+        provider: 'JS Bank / Zindagi',
+        accountTitle: 'Muhammad Sultan Khan',
+        accountNumber: '03015328063',
+      },
+      {
+        id: 'meezan',
+        provider: 'Meezan Bank',
+        accountTitle: 'Muhammad Sultan Khan',
+        accountNumber: '98190116953570',
+      },
+    ],
+  },
   media: {
     officialPoster: '/media/official-venue-poster.jpg',
     heroBackdropPlaceholder: '/media/hero-marquee-twilight.jpg',
@@ -114,12 +139,12 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'royal-evening',
-    eyebrow: 'CUST • BS SE & AI • CAUSE SOCIETY × AI COMMUNITY',
+    eyebrow: 'CUST • 2ND ANNUAL GATHERING • CAUSE SOCIETY × AI COMMUNITY',
     headlinePrimary: 'Join Us for an Unforgettable',
-    headlineScript: 'Annual Gathering',
+    headlineScript: '2nd Annual Gathering',
     headlineEnd: '× Qawali Evening',
     subtitle:
-      'Presented by the Software Engineering Department & AI Community at Capital University of Science & Technology — hosted beneath the illuminated arches of AVIOR Marquee.',
+      'Continuing the tradition into our 2nd Annual Gathering — Software Engineering, AI students, alumni, and faculty uniting beneath the illuminated arches of AVIOR Marquee.',
     imageSrc: EVENT_DATA.media.heroMarqueeReal,
     imageAlt:
       'AVIOR Marquee neoclassical facade illuminated at twilight',
@@ -127,12 +152,12 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'venue-reveal',
-    eyebrow: 'THE VENUE IS HERE • MAIN GULBERG EXPRESSWAY, ISLAMABAD',
+    eyebrow: '2ND EDITION • 19 DEC 2026 • MAIN GULBERG EXPRESSWAY, ISLAMABAD',
     headlinePrimary: 'Celebrated Beneath',
     headlineScript: 'AVIOR Marquee',
     headlineEnd: 'Golden Arches',
     subtitle:
-      'Mark Saturday, 19th December 2026 at 11:00 AM — a grand chapter of fellowship, elegance, and Qawali at AVIOR Marquee, Islamabad.',
+      'Mark Saturday, 19th December 2026 at 11:00 AM — our 2nd Annual Gathering brings fellowship, fun activities, and Qawali Night together under one roof.',
     imageSrc: EVENT_DATA.media.heroMarqueeReal,
     imageAlt:
       'AVIOR Marquee classical entrance and golden arched windows at sunset',
@@ -140,15 +165,15 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'qawali-soul',
-    eyebrow: 'STAY TUNED FOR MORE UPDATES • CAUSE SOCIETY CUST',
+    eyebrow: 'STUDENTS • ALUMNI • FACULTY • ALL DEPARTMENTS WELCOME',
     headlinePrimary: 'Heritage, Fellowship &',
     headlineScript: 'Qawali Evening',
     headlineEnd: '2026 Edition',
     subtitle:
-      'Where BS SE & AI gathers for an unforgettable day transitioning into an enchanting Qawali Evening experience.',
+      'Where BS SE & AI, friends from across departments, alumni, and faculty reunite for an unforgettable day transitioning into an enchanting Qawali Evening.',
     imageSrc: EVENT_DATA.media.heroMarqueeReal,
     imageAlt:
-      'AVIOR Marquee evening exterior illuminated for Annual Gathering × Qawali Evening',
+      'AVIOR Marquee evening exterior illuminated for 2nd Annual Gathering × Qawali Evening',
     isPlaceholderVisual: false,
   },
 ];
@@ -196,16 +221,16 @@ export const HERO_QUICK_STRIP: QuickHighlight[] = [
    PHASE 3 — EVENT INTRODUCTION
    ========================================================================== */
 export const INTRO_CONTENT = {
-  eyebrow: 'The Spirit of the Gathering',
+  eyebrow: '2nd Edition • The Spirit of the Gathering',
   headlineTop: 'BEYOND CLASSROOMS.',
   headlineBottom: 'BEYOND CODE.',
   scriptLine: 'One Night. One Community. Countless Memories.',
   paragraphs: [
-    'All semester long, our days are defined by labs, sprint deadlines, lectures, and late-night debugging. The Cause Society Annual Gathering is our pause button — an occasion where the Software Engineering and Artificial Intelligence community of CUST steps away from screens and into a shared celebration.',
-    'It is a rare moment where batchmates, lifelong friends, seniors, juniors, and faculty meet under one roof — not as classmates rushing between classes, but as one university family sharing warmth, conversation, and an unforgettable Qawali Evening at AVIOR Marquee.',
+    'All semester long, our days are defined by labs, sprint deadlines, lectures, and late-night debugging. The Cause Society 2nd Annual Gathering carries forward our proud tradition — a pause button where the Software Engineering & AI community of CUST steps away from screens and into a shared celebration.',
+    'It is a rare evening where batchmates, friends across departments, returning alumni, and respected faculty reunite under one roof — sharing warmth, laughter, conversation, and an unforgettable Qawali Evening at AVIOR Marquee.',
   ],
   signatureStats: [
-    { label: 'Cohorts United', value: 'BS SE & AI' },
+    { label: 'Edition', value: '2nd Annual Gathering' },
     { label: 'Hosted By', value: 'CAUSE × AI Community' },
     { label: 'Setting', value: 'AVIOR Marquee' },
   ],
@@ -567,7 +592,7 @@ export interface RegistrationPricingConfig {
 }
 
 export const REGISTRATION_EXPERIENCE = {
-  eyebrow: 'Passes & Privileges',
+  eyebrow: '2nd Annual Gathering • Passes & Privileges',
   headline: 'YOUR PLACE IS WAITING',
   subline: 'Be part of an evening worth remembering.',
   pricing: {
@@ -578,13 +603,13 @@ export const REGISTRATION_EXPERIENCE = {
     discountBadgeLabel: 'Early Bird: PKR 3,400',
     discountHeadline: 'Official Pass Categories & Discounts',
     eligibility:
-      'Open to CUST BS SE & AI students as well as attendees from all other departments.',
+      'Open to CUST BS SE & AI students, students from other departments, and CUST Alumni.',
     entryPolicy:
-      'Advance registration is mandatory — entry is strictly by registered pass only.',
-    discountDeadline: 'Early Bird, Group & Couple Passes Open Now',
+      'Advance registration is mandatory — entry is strictly by verified pass & payment screenshot.',
+    discountDeadline: 'Early Bird, Group, Couple & Alumni Passes Open Now',
     registrationDeadline: 'Registration Open — Advance Registration Required',
-    passTierName: 'Annual Gathering × Qawali Evening Pass',
-    serialCode: 'CUST-AG-2026',
+    passTierName: '2nd Annual Gathering × Qawali Evening Pass',
+    serialCode: 'CUST-AG2-2026',
     tiers: [
       {
         id: 'early-bird',
@@ -599,6 +624,13 @@ export const REGISTRATION_EXPERIENCE = {
         price: 3500,
         tag: 'Group Rate',
         note: 'Discounted pass rate when registering as a group',
+      },
+      {
+        id: 'alumni',
+        label: 'Alumni Ticket',
+        price: 3500,
+        tag: 'Alumni Privilege',
+        note: 'Dedicated welcome rate for CUST graduates & alumni',
       },
       {
         id: 'couple',
@@ -616,17 +648,17 @@ export const REGISTRATION_EXPERIENCE = {
       },
     ],
   } as RegistrationPricingConfig,
-  instructionsTitle: 'Registration Guide',
+  instructionsTitle: 'Registration & Payment Guide',
   instructions: [
-    'Choose from Early Bird (PKR 3,400), Group (PKR 3,500), Couple (PKR 3,600), or Standard Registration (PKR 3,800).',
-    'Click Register Now on this website to go straight to our official Tally registration form (tally.so/r/2jalWj).',
-    'Registration is strictly compulsory — no entry will be granted at AVIOR Marquee without prior registration.',
-    'Students from all CUST departments are welcome. For help, join the official WhatsApp group or call Affan (+92 317 5691257).',
+    'Choose your category: Early Bird (PKR 3,400), Group (PKR 3,500), Alumni (PKR 3,500), Couple (PKR 3,600), or Standard (PKR 3,800).',
+    'Send your pass fee via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570) — Title: Muhammad Sultan Khan.',
+    'Click Register Now (tally.so/r/2jalWj), fill in your details, and upload your payment screenshot (.png/.jpg/.jpeg/.webp, max 10 MB).',
+    'Advance registration is compulsory — no entry will be granted at AVIOR Marquee without confirmation. Queries: Affan (+92 317 5691257).',
   ],
   ctaNotePending:
     'Registration is open directly via tally.so/r/2jalWj.',
   ctaNoteLive:
-    'Clicking Register Now takes you directly to our official Attendees Registration Form (tally.so/r/2jalWj).',
+    'Clicking Register Now takes you straight to the Tally form (tally.so/r/2jalWj) to complete your details & upload payment proof.',
 } as const;
 
 /* ==========================================================================
@@ -956,9 +988,9 @@ export const FAQ_CONTENT = {
   items: [
     {
       id: 'faq-when',
-      question: 'When is the Annual Gathering?',
+      question: 'When is the 2nd Annual Gathering?',
       answer:
-        'The Cause Society Annual Gathering × Qawali Evening takes place on Saturday, 19th December 2026.',
+        'The Cause Society 2nd Annual Gathering × Qawali Evening takes place on Saturday, 19th December 2026.',
       isVerified: true,
     },
     {
@@ -987,23 +1019,23 @@ export const FAQ_CONTENT = {
     },
     {
       id: 'faq-fee',
-      question: 'What is the registration fee?',
+      question: 'What is the registration fee & how do I pay?',
       answer:
-        'Standard registration is PKR 3,800 per pass. Discounted categories are available for Early Bird, Group, and Couple registrations.',
+        'Standard registration is PKR 3,800 and Alumni tickets are PKR 3,500. Discounted categories include Early Bird (PKR 3,400), Group (PKR 3,500), and Couple (PKR 3,600). Payments can be sent to Muhammad Sultan Khan via EasyPaisa (03015328063), JS Bank / Zindagi (03015328063), or Meezan Bank (98190116953570), then upload the screenshot on the Tally form.',
       isVerified: true,
     },
     {
       id: 'faq-discount',
-      question: 'Are discounted pass rates available?',
+      question: 'Are Alumni & discounted passes available?',
       answer:
-        'Yes — Early Bird passes are PKR 3,400, Group passes are PKR 3,500, and Couple passes are PKR 3,600 (compared to the PKR 3,800 standard fee).',
+        'Yes — Alumni tickets are PKR 3,500, Early Bird passes are PKR 3,400, Group passes are PKR 3,500, and Couple passes are PKR 3,600 (compared to PKR 3,800 standard).',
       isVerified: true,
     },
     {
       id: 'faq-who',
-      question: 'Can students from other departments attend?',
+      question: 'Can Alumni and students from other departments attend?',
       answer:
-        'Yes! While hosted by the Software Engineering Department (BS SE & AI) with CAUSE Society and the AI Community at CUST, students from other departments are also welcome to join.',
+        'Yes! Alongside BS SE & AI students, CUST Alumni and friends/students from other departments are warmly invited to attend the 2nd Annual Gathering.',
       isVerified: true,
     },
     {
@@ -1071,4 +1103,69 @@ export const FOOTER_CONTENT = {
     { label: 'FAQ', href: '#faq' },
     { label: 'Passes & Register', href: '#register' },
   ],
+} as const;
+
+/* ==========================================================================
+   SPECIAL INVITATIONS — DEDICATED ALUMNI PAGE & ROYAL FACULTY INVITATION CARD
+   ========================================================================== */
+export const ALUMNI_PAGE_CONTENT = {
+  badgeLabel: 'Special Alumni Welcome • 2nd Annual Gathering',
+  headlineTop: 'ONCE A CUSTIAN,',
+  headlineBottom: 'ALWAYS FAMILY.',
+  scriptLine: 'Welcome Back to the Gathering',
+  heroQuote:
+    'Semesters pass, degrees finish, and careers take you far — yet the brotherhood, late-night memories, and warmth built inside CUST never fade.',
+  messageTitle: 'A Home Away From Your Old Classrooms',
+  messageParagraphs: [
+    'You were part of the chapters that built the Software Engineering and AI community at Capital University of Science & Technology. As CAUSE Society hosts its 2nd Annual Gathering × Qawali Evening, this celebration would never feel complete without the seniors and graduates who paved the way.',
+    'Step back into an evening designed just for reconnection — catch up with batchmates you have not seen in ages, meet your faculty mentors under warm marquee lights, inspire the current cohorts, and unwind to live Qawali beneath the arches of AVIOR Marquee.',
+  ],
+  highlights: [
+    {
+      title: 'Batchmates Reunited',
+      detail:
+        'An unhurried evening to reconnect with old friends, lab partners, and fellow graduates away from work schedules.',
+    },
+    {
+      title: 'Dedicated Alumni Privilege',
+      detail:
+        'Official Alumni Pass offered at PKR 3,500 — including full access to daytime activities, dinner, and Qawali Night.',
+    },
+    {
+      title: 'Bridge Between Generations',
+      detail:
+        'Share real industry stories and warmth with BS SE & AI students alongside Dr. Nadeem Anjum, Syed Awais Haider, and CAUSE hosts.',
+    },
+    {
+      title: 'Twilight Qawali Evening',
+      detail:
+        'Unforgettable music, Gorilla Special Attraction, lantern corners, and keepsake photographs at AVIOR Marquee.',
+    },
+  ],
+  ticketPrice: 3500,
+  ctaLabel: 'Register as Alumni Now',
+  closingNote:
+    'Your seat at the 2nd Annual Gathering is waiting — reserve your Alumni Pass via the official Tally form and upload your payment screenshot.',
+} as const;
+
+export const FACULTY_INVITATION_CONTENT = {
+  sealLabel: 'Official Royal Invitation • Respected Faculty',
+  salutation: 'With Deepest Respect & Gratitude',
+  headline: 'RESPECTED FACULTY MEMBERS',
+  scriptTitle: 'You Are Cordially Invited',
+  subtitle:
+    'Department of Software Engineering & Artificial Intelligence • CUST Islamabad',
+  paragraphs: [
+    'Before code, projects, or careers, it was your patience, wisdom, and belief in us that shaped every batch walking out of the Department of Software Engineering & AI.',
+    'As CAUSE Society & the AI Community gather students and alumni together for our 2nd Annual Gathering × Qawali Evening, it would be our utmost honor to welcome our esteemed teachers and mentors at AVIOR Marquee — not inside a lecture hall, but beneath warm lights as the honored heart of our university family.',
+  ],
+  quote:
+    '"Teachers turn classrooms into lasting legacies. Come celebrate the community you helped build."',
+  hosts: [
+    'Dr. Nadeem Anjum — Head of Department',
+    'Syed Awais Haider — Patron, CAUSE Society',
+    'Muhammad Sultan — President, CAUSE Society',
+  ],
+  footerWish:
+    'Your gracious presence will make this 2nd Annual Gathering truly unforgettable.',
 } as const;

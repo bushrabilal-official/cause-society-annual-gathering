@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✨ CAUSE Society — Annual Gathering × Qawali Evening 2026
+# ✨ CAUSE Society — 2nd Annual Gathering × Qawali Evening 2026
 
 **Software Engineering Department (`BS SE & AI`) • Capital University of Science & Technology (CUST), Islamabad**  
 Presented by **CAUSE Society** & the **Artificial Intelligence Community**
@@ -26,12 +26,12 @@ Presented by **CAUSE Society** & the **Artificial Intelligence Community**
 
 | Detail | Information |
 | :--- | :--- |
-| **Event** | Cause Society Annual Gathering × Qawali Evening |
+| **Event** | Cause Society 2nd Annual Gathering × Qawali Evening |
 | **Date** | Saturday, **19th December 2026** |
 | **Time** | **11:00 AM** Onwards |
 | **Venue** | **AVIOR Marquee**, Main Gulberg Expressway, Islamabad |
 | **Organizers** | Software Engineering Department (`BS SE & AI`), **CAUSE Society** & **AI Community**, CUST |
-| **Open To** | CUST BS SE & AI students and attendees from all other departments |
+| **Open To** | CUST BS SE & AI students, other departments & CUST Alumni |
 | **Entry Policy** | Advance registration is **mandatory** (no entry without pass) |
 | **Dress Code** | No strict dress code — wear whatever you are comfortable in |
 | **Parking** | Dedicated on-site parking available at AVIOR Marquee |
@@ -46,10 +46,18 @@ Presented by **CAUSE Society** & the **Artificial Intelligence Community**
 | :--- | :---: | :--- |
 | **Early Bird Pass** | `PKR 3,400` | Lowest individual rate *(Save PKR 400)* |
 | **Group Pass** | `PKR 3,500` | Discounted pass rate when registering as a group |
+| **Alumni Ticket** | `PKR 3,500` | Special welcome rate for CUST graduates & alumni |
 | **Couple Pass** | `PKR 3,600` | Special discounted pass option for couples |
 | **Standard Registration** | `PKR 3,800` | Standard individual event pass |
 
-> **Register Directly:** Clicking any **Register Now** button on the site routes straight to [`https://tally.so/r/2jalWj`](https://tally.so/r/2jalWj).
+### Official Payment Methods
+| Method | Account Title | Account Number |
+| :--- | :--- | :--- |
+| **EasyPaisa** | `Muhammad Sultan Khan` | `03015328063` |
+| **JS Bank / Zindagi** | `Muhammad Sultan Khan` | `03015328063` |
+| **Meezan Bank** | `Muhammad Sultan Khan` | `98190116953570` |
+
+> **Register Directly:** Send your fee to any official account above, then click **Register Now** ([`https://tally.so/r/2jalWj`](https://tally.so/r/2jalWj)) to complete registration and upload your payment screenshot (`.png`, `.jpg`, `.jpeg`, `.webp`, max `10 MB`).
 
 ---
 

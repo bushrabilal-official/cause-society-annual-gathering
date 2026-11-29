@@ -32,10 +32,42 @@ export function EventTimeline() {
         {
           scaleX: 1,
           ease: 'power2.out',
-          duration: 1.2,
+          duration: 1.0,
           scrollTrigger: {
             trigger: trackRef.current,
-            start: 'top 78%',
+            start: 'top 82%',
+            once: true,
+          },
+        }
+      );
+
+      /* Right-side 3D perspective & deep-shadow staggered arrival on scroll */
+      gsap.fromTo(
+        '.timeline-milestone-card',
+        {
+          opacity: 0,
+          x: 150,
+          y: 18,
+          z: -110,
+          rotateY: -28,
+          rotateZ: 3,
+          scale: 0.9,
+        },
+        {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          z: 0,
+          rotateY: 0,
+          rotateZ: 0,
+          scale: 1,
+          duration: 0.68,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: trackRef.current,
+            start: 'top 82%',
             once: true,
           },
         }
@@ -117,30 +149,26 @@ export function EventTimeline() {
             className="lg:hidden absolute top-4 bottom-4 left-[19px] w-[1px] bg-gradient-to-b from-[#e6b84c]/60 via-[#e6b84c]/30 to-transparent"
           />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-6 lg:gap-4">
+          <div
+            className="grid grid-cols-1 gap-6 lg:grid-cols-6 lg:gap-4"
+            style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
+          >
             {milestones.map((item, idx) => {
               const isActive = idx === activeIndex;
               const isConfirmed = item.status === 'confirmed';
 
               return (
-                <motion.button
+                <button
                   key={item.id}
                   type="button"
                   onMouseEnter={() => setActiveIndex(idx)}
                   onFocus={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: idx * 0.08,
-                    ease: EDITORIAL_EASE,
-                  }}
-                  className="group relative flex lg:flex-col items-start gap-4 lg:gap-5 text-left cursor-pointer"
+                  className="timeline-milestone-card group relative flex lg:flex-col items-start gap-4 lg:gap-5 text-left cursor-pointer will-change-transform"
+                  style={{ transformStyle: 'preserve-3d' }}
                 >
                   {/* Milestone Node */}
-                  <div className="relative z-10 flex h-10 w-10 lg:h-12 lg:w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-300 bg-[#070412] border-[#e6b84c]/55 group-hover:border-[#f7d97e] shadow-[0_0_24px_rgba(230,184,76,0.18)]">
+                  <div className="relative z-10 flex h-10 w-10 lg:h-12 lg:w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-300 bg-[#070412] border-[#e6b84c]/55 group-hover:border-[#f7d97e] shadow-[0_12px_30px_rgba(230,184,76,0.22)]">
                     <span
                       className={`font-serif-display text-sm lg:text-base font-semibold transition-colors ${
                         isActive ? 'text-[#f7d97e]' : 'text-[#eae4f2]'
@@ -153,12 +181,12 @@ export function EventTimeline() {
                     )}
                   </div>
 
-                  {/* Milestone Content Card */}
+                  {/* Milestone Content Card with 3D Depth & Shadow */}
                   <div
-                    className={`flex-1 w-full rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
+                    className={`flex-1 w-full rounded-2xl border p-4 sm:p-5 transition-all duration-300 group-hover:-translate-y-1.5 ${
                       isActive
-                        ? 'border-[#f7d97e]/55 bg-[#130c2b]/90 shadow-[0_18px_42px_rgba(7,4,18,0.65)]'
-                        : 'border-[#e6b84c]/20 bg-[#130c2b]/45 hover:border-[#e6b84c]/45'
+                        ? 'border-[#f7d97e]/65 bg-[#130c2b]/95 shadow-[0_28px_65px_-10px_rgba(3,1,12,0.95),0_10px_28px_-8px_rgba(230,184,76,0.22)]'
+                        : 'border-[#e6b84c]/25 bg-[#130c2b]/60 shadow-[0_22px_50px_-12px_rgba(3,1,12,0.88)] hover:border-[#e6b84c]/55 hover:shadow-[0_28px_65px_-10px_rgba(3,1,12,0.95)]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -187,7 +215,7 @@ export function EventTimeline() {
                       {item.description}
                     </p>
                   </div>
-                </motion.button>
+                </button>
               );
             })}
           </div>

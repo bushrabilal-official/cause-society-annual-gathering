@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Calendar, Clock, Expand, MapPin } from 'lucide-react';
+import { Award, Calendar, Clock, Expand, GraduationCap, MapPin } from 'lucide-react';
 import { EVENT_DATA, HERO_SLIDES, type HeroSlide } from '../../config/eventData';
 import { EDITORIAL_EASE } from '../../motion/variants';
 import { CauseLogo } from '../ui/CauseLogo';
@@ -14,14 +14,16 @@ interface HeroContentProps {
   onRegisterClick: () => void;
   onExploreClick: () => void;
   onOpenPosterModal: () => void;
+  onOpenAlumniPage: () => void;
+  onOpenFacultyCard: () => void;
 }
 
 /**
  * Refined Phase 2 Hero Editorial Composition:
- * - Left column (7 cols): Fixed Event Identity + rotating supporting line, verified date/time/venue,
- *   Register Now + Explore Event actions, slide dashes & scroll cue.
- * - Right column (5 cols): Open space above for the illuminated AVIOR Marquee architecture to shine,
- *   anchored at the bottom-right by a compact Official Poster tab + Live Countdown card.
+ * - Left column (7 cols): Fixed 2nd Edition Event Identity + rotating supporting line,
+ *   verified date/time/venue, Register Now + Explore Event actions & slide dashes.
+ * - Right column (5 cols): Animated Floating Alumni & Faculty invitation buttons cleanly paired
+ *   above the Official Poster tab + Live Countdown card.
  */
 export function HeroContent({
   activeSlide,
@@ -30,6 +32,8 @@ export function HeroContent({
   onRegisterClick,
   onExploreClick,
   onOpenPosterModal,
+  onOpenAlumniPage,
+  onOpenFacultyCard,
 }: HeroContentProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -39,11 +43,11 @@ export function HeroContent({
         {/* LEFT COLUMN: Permanent Event Identity + Smooth Rotating Supporting Line */}
         <div className="lg:col-span-7">
           {/* Fixed Tracked Eyebrow with Official CAUSE Mark */}
-          <div className="mb-3.5 inline-flex items-center gap-3">
+          <div className="mb-3.5 inline-flex flex-wrap items-center gap-3">
             <CauseLogo variant="mark" className="h-5 w-5 shrink-0" />
             <span className="h-[1px] w-6 bg-[#e6b84c]" />
             <p className="text-[10px] sm:text-xs font-semibold tracking-[0.22em] text-[#f7d97e] uppercase">
-              CUST • BS SE &amp; AI • CAUSE SOCIETY × AI COMMUNITY
+              2ND ANNUAL GATHERING • CUST BS SE &amp; AI • CAUSE × AI
             </p>
           </div>
 
@@ -56,10 +60,10 @@ export function HeroContent({
           />
 
           <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 overflow-visible">
-            <span className="font-script-accent text-gold-gradient text-[clamp(2.85rem,5.2vw,4.85rem)]">
-              Annual Gathering
+            <span className="font-script-accent text-gold-gradient text-[clamp(2.7rem,4.9vw,4.55rem)]">
+              2nd Annual Gathering
             </span>
-            <span className="font-serif-display italic text-[clamp(1.65rem,2.9vw,2.75rem)] font-semibold tracking-wide text-[#f7d97e] pr-1">
+            <span className="font-serif-display italic text-[clamp(1.55rem,2.7vw,2.55rem)] font-semibold tracking-wide text-[#f7d97e] pr-1">
               × Qawali Evening
             </span>
           </div>
@@ -157,13 +161,87 @@ export function HeroContent({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Leaves AVIOR Marquee architecture unobstructed above; compact Countdown + Poster chip at bottom */}
+        {/* RIGHT COLUMN: Animated Floating Special Invites + Official Poster Strip + Live Countdown */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.52, ease: EDITORIAL_EASE }}
           className="lg:col-span-5 flex flex-col items-stretch lg:items-end gap-3.5"
         >
+          {/* Animated Floating Special Invitations: Alumni & Faculty */}
+          <div className="flex flex-wrap items-center justify-start lg:justify-end gap-2.5 w-full max-w-md">
+            <motion.button
+              type="button"
+              onClick={onOpenAlumniPage}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [0, -5, 0] }
+              }
+              transition={{
+                duration: 3.4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              data-cursor="interactive"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-[#f7d97e]/75 bg-gradient-to-r from-[#4a154b]/95 via-[#2e0c39]/95 to-[#171226]/95 px-4 py-2 text-left shadow-[0_12px_30px_rgba(230,184,76,0.24)] backdrop-blur-md cursor-pointer overflow-hidden"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#f7d97e]/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f7d97e]/15 text-[#f7d97e]">
+                <GraduationCap className="h-3.5 w-3.5" />
+              </span>
+              <span className="relative z-10 flex flex-col leading-tight">
+                <span className="text-[9px] font-semibold tracking-[0.16em] text-[#f7d97e] uppercase">
+                  For Alumni
+                </span>
+                <span className="text-[11.5px] font-semibold text-[#f8f4ec]">
+                  Welcome Page
+                </span>
+              </span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              onClick={onOpenFacultyCard}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [0, -5, 0] }
+              }
+              transition={{
+                duration: 3.4,
+                delay: 1.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              data-cursor="interactive"
+              className="bg-parchment-card group relative inline-flex items-center gap-2 rounded-full border border-[#9a742b]/85 px-4 py-2 text-left shadow-[0_12px_30px_rgba(7,4,18,0.5)] cursor-pointer overflow-hidden"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#171226] text-[#f7d97e]">
+                <Award className="h-3.5 w-3.5" />
+              </span>
+              <span className="relative z-10 flex flex-col leading-tight">
+                <span className="text-[9px] font-semibold tracking-[0.16em] text-[#7a5422] uppercase">
+                  For Faculty
+                </span>
+                <span className="text-[11.5px] font-semibold text-[#1c140d]">
+                  Invitation Card
+                </span>
+              </span>
+            </motion.button>
+          </div>
+
           {/* Compact Tactile Poster Strip Card (Doesn't block the marquee facade) */}
           <motion.button
             type="button"
