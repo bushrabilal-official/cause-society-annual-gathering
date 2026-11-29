@@ -555,14 +555,6 @@ export const SURPRISES_CONTENT = {
   ] as SurpriseTeaserItem[],
 } as const;
 
-export const PHASE_3_CTA = {
-  eyebrow: '19th December 2026 • AVIOR Marquee',
-  headline: 'BE PART OF THE GATHERING',
-  subcopy:
-    'Reserve your place today and join Software Engineering, AI, and students across all CUST departments for an unforgettable day and Qawali Evening.',
-  buttonLabel: 'Register Now',
-} as const;
-
 /* ==========================================================================
    PHASE 4 — DISCOUNT & REGISTRATION EXPERIENCE
    Live pass rates and mandatory registration rules.
@@ -907,7 +899,6 @@ export interface FaqItem {
   contactHref?: string;
   contactEmail?: string;
   contactEmailHref?: string;
-  registrationUrl?: string;
 }
 
 export const TIMELINE_CONTENT = {
@@ -1011,9 +1002,8 @@ export const FAQ_CONTENT = {
       id: 'faq-register',
       question: 'How can I register?',
       answer:
-        'Click any "Register Now" button on this website to go directly to the official Attendees Registration Form (tally.so/r/2jalWj), or reach out via WhatsApp or phone for assistance.',
+        'Use the "Register Now" button in the Hero section or at the end of this website to open the official Attendees Registration Form (tally.so/r/2jalWj), or reach out via WhatsApp or phone for assistance.',
       isVerified: true,
-      registrationUrl: 'https://tally.so/r/2jalWj',
       contactPhone: EVENT_DATA.contact.phoneDisplay,
       contactHref: EVENT_DATA.contact.phoneHref,
     },
