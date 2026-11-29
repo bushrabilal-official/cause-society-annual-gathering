@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--bg-indigo-deep);
+    color: var(--text-on-dark);
+    font-family: var(--font-sans);
+    scroll-behavior: auto; /* Handled by Lenis */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-indigo-deep);
+    color: var(--text-on-dark);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(230, 184, 76, 0.28);
+    color: var(--gold-bright);
+  }
+}
+
+/* Editorial Typography Utilities */
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-script-accent {
+  font-family: var(--font-script);
+  display: inline-block;
+  line-height: 1.32;
+  padding: 0.12em 0.34em;
+  margin: -0.12em -0.34em;
+  overflow: visible;
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+/* Metallic Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #fff1c2 0%,
+    #f2cb67 28%,
+    #d49b35 65%,
+    #f7d97e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Islamic Geometric / Damask Texture Overlay */
+.bg-royal-pattern {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(91, 24, 120, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(224, 122, 46, 0.14) 0%, transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(230, 184, 76, 0.025) 0px,
+      rgba(230, 184, 76, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(230, 184, 76, 0.025) 0px,
+      rgba(230, 184, 76, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Subtle Grain Texture for Editorial Print Depth */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Tactile Old Parchment Paper Surface (Reference 3: The Riddle Vault) */
+.bg-parchment {
+  background-color: #ead8b8;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 249, 238, 0.2) 0%, rgba(122, 84, 38, 0.14) 100%),
+    url('/media/old-paper-texture.jpg');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+.bg-parchment-card {
+  background-color: #f2e4c9;
+  background-image:
+    linear-gradient(180deg, rgba(255, 251, 242, 0.42) 0%, rgba(226, 203, 165, 0.25) 100%),
+    url('/media/old-paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 0 24px rgba(102, 68, 28, 0.12),
+    0 22px 54px -14px rgba(7, 4, 18, 0.48);
+}
+
+/* Subtle aged paper patina overlay for dark sections */
+.bg-paper-patina-dark {
+  background-image: url('/media/old-paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* Double-Rimmed Filigree Frame Accent */
+.btn-filigree-ring {
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 217, 126, 0.48),
+    0 14px 34px -10px rgba(7, 4, 18, 0.6);
+}
+
+/* Arched-top Card Geometry (Reference 1 Shop by Occasion Style) */
+.arch-card-top {
+  border-radius: 999px 999px 1rem 1rem;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070412;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 151, 58, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 217, 126, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   CAUSE SOCIETY OFFICIAL ANIMATED LOGO KEYFRAMES (Adapted to Gold & Ivory)
+   ========================================================================== */
+.cause-outer-line-in {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: causeSnakeDrawOuter 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes causeSnakeDrawOuter {
+  0% {
+    stroke-dashoffset: 600;
+    stroke: #f7d97e;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  32% {
+    stroke-dashoffset: 0;
+    stroke: #f7d97e;
+  }
+  44%,
+  100% {
+    stroke-dashoffset: 0;
+    stroke: #f8f4ec;
+    opacity: 1;
+  }
+}
+
+.cause-ball-dot {
+  animation: causeBallBounceIn 3.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+}
+
+@keyframes causeBallBounceIn {
+  0%,
+  24% {
+    transform: translateY(-90px) scale(0);
+    opacity: 0;
+    fill: #e6b84c;
+  }
+  40% {
+    transform: translateY(10px) scale(1.2);
+    opacity: 1;
+    fill: #fff1c2;
+  }
+  48% {
+    transform: translateY(-3px) scale(0.95);
+    fill: #f7d97e;
+  }
+  56%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    fill: #f7d97e;
+  }
+}
+
+.cause-asteroid-c {
+  animation: causeInnerCShoot 3.2s cubic-bezier(0.075, 0.82, 0.165, 1) infinite;
+}
+
+@keyframes causeInnerCShoot {
+  0%,
+  46% {
+    transform: translateX(360px) scaleX(2) scaleY(0.6);
+    opacity: 0;
+    stroke: #fff1c2;
+    filter: drop-shadow(-14px 0 12px #f7d97e);
+  }
+  58% {
+    opacity: 1;
+    transform: translateX(-10px) scaleX(0.88) scaleY(1.12);
+    stroke: #fff1c2;
+    filter: drop-shadow(-4px 0 8px #e6b84c);
+  }
+  66% {
+    transform: translateX(3px) scaleX(1.04) scaleY(0.98);
+    stroke: #f7d97e;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  74%,
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    stroke: #f7d97e;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+.cause-text-main {
+  animation: causeWaveMain 3.2s ease-in-out infinite;
+}
+
+.cause-text-sub {
+  animation: causeWaveSub 3.2s ease-in-out infinite;
+}
+
+@keyframes causeWaveMain {
+  0%,
+  64% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  72% {
+    transform: translateY(-10px) rotate(-2.5deg) scale(1.04);
+  }
+  79% {
+    transform: translateY(6px) rotate(1.8deg) scale(0.98);
+  }
+  86% {
+    transform: translateY(-3px) rotate(-0.8deg) scale(1.01);
+  }
+  93%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes causeWaveSub {
+  0%,
+  66% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  74% {
+    transform: translateY(-8px) rotate(2deg) scale(1.03);
+  }
+  81% {
+    transform: translateY(4px) rotate(-1.5deg) scale(0.98);
+  }
+  88% {
+    transform: translateY(-2px) rotate(0.6deg) scale(1);
+  }
+  94%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+

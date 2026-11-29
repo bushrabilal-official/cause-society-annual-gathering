@@ -1,0 +1,81 @@
+:root {
+  /* ==========================================================================
+     1. COLOR SYSTEM — Royal Midnight Indigo, Twilight Plum, Gold & Warm Ivory
+     Synthesized from Event Poster + Luxury Heritage Layout Reference
+     ========================================================================== */
+
+  /* Primary Dark Surfaces */
+  --bg-obsidian: #070412;
+  --bg-indigo-deep: #0b071a;
+  --bg-indigo-royal: #130c2b;
+  --bg-plum-twilight: #2a0e42;
+  --bg-plum-glow: #4a1564;
+
+  /* Alternating Light Heritage Surfaces (from Layout Reference) */
+  --bg-ivory: #f5ede0;
+  --bg-ivory-soft: #faf5ec;
+  --bg-sandstone: #efe4d0;
+
+  /* Burnished Gold & Amber Accents */
+  --gold-bright: #f7d97e;
+  --gold-primary: #e6b84c;
+  --gold-antique: #c8973a;
+  --gold-muted: #9a742b;
+  --amber-sunset: #e07a2e;
+
+  /* Text Tokens */
+  --text-on-dark: #f8f4ec;
+  --text-on-dark-muted: #c7bfd4;
+  --text-on-dark-subtle: #8e83a3;
+  --text-on-light: #171226;
+  --text-on-light-muted: #4b425c;
+
+  /* Borders & Dividers */
+  --border-gold-subtle: rgba(230, 184, 76, 0.22);
+  --border-gold-strong: rgba(230, 184, 76, 0.55);
+  --border-light-divider: rgba(23, 18, 38, 0.12);
+  --border-dark-divider: rgba(248, 244, 236, 0.12);
+
+  /* Shadows & Glows */
+  --shadow-floating-bar: 0 24px 60px -12px rgba(7, 4, 18, 0.55), 0 0 0 1px rgba(230, 184, 76, 0.25);
+  --shadow-card-luxury: 0 20px 50px -15px rgba(7, 4, 18, 0.45);
+  --glow-gold-soft: 0 0 40px rgba(230, 184, 76, 0.18);
+
+  /* ==========================================================================
+     2. TYPOGRAPHY SYSTEM
+     ========================================================================== */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Alex Brush', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-eyebrow: clamp(0.6875rem, 0.65rem + 0.18vw, 0.8125rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-h2: clamp(2.125rem, 1.65rem + 2.2vw, 3.5rem);
+  --text-h1: clamp(2.75rem, 2.1rem + 3.4vw, 5.25rem);
+  --text-script-accent: clamp(1.85rem, 1.5rem + 1.6vw, 2.85rem);
+
+  /* ==========================================================================
+     3. SPACING, CONTAINERS & RADII
+     ========================================================================== */
+  --container-max: 1360px;
+  --container-narrow: 1120px;
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 8vw, 8.5rem);
+
+  --radius-pill: 9999px;
+  --radius-bar: 1.25rem;
+  --radius-arch-top: 999px 999px 1rem 1rem;
+
+  /* ==========================================================================
+     4. MOTION & TIMING TOKENS
+     ========================================================================== */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 240ms;
+  --duration-base: 480ms;
+  --duration-slow: 900ms;
+}
+
